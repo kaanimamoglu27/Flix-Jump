@@ -12,9 +12,11 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "screenshot $1 ($(stat 
 size=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); W=${size%x*}; H=${size#*x}
 echo "package $PKG, screen ${W}x${H}"
 sleep 35; shot 1-acilis
-adb shell input tap $((W/2)) $((H/2)); sleep 7; shot 2-orta-dokunus
-adb shell input tap $((W/2)) $((H*3/4)); sleep 7; shot 3-alt-dokunus
-adb shell input tap $((W/2)) $((H*2/3)); sleep 10; shot 4-son
+tap() { adb shell input tap $((W*$1/100)) $((H*$2/100)); }
+tap 50 50; sleep 7; shot 2-orta-dokunus
+tap 50 75; sleep 7; shot 3-alt-dokunus
+tap 50 71; sleep 7; shot 4-onay-dokunus
+tap 50 50; sleep 4; tap 30 60; sleep 4; tap 70 60; sleep 6; shot 5-oyun
 adb logcat -d > "$RUNNER_TEMP/logcat.txt" 2>/dev/null
 grep -E "Capacitor/Console|chromium.*CONSOLE" "$RUNNER_TEMP/logcat.txt" | cut -c1-400 | tail -80 > "$OUT/console.txt"
 echo "--- game console (last lines) ---"; tail -40 "$OUT/console.txt"

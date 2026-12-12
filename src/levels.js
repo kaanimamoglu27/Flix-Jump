@@ -37,7 +37,7 @@ const STR={
  score:['Skor','Score','Puntos','分数'],best:['Rekor','Best','Récord','最高'],coinsWon:['Altın','Coins','Monedas','金币'],tuyWon:['Flix tüyü','Flix feathers','Plumas Flix','Flix羽毛'],
  again:['Tekrar','Retry','Reintentar','重试'],next:['Sonraki bölüm','Next level','Siguiente','下一关'],unlockFor:['{n} tüy ile aç','Unlock for {n}','Abrir por {n}','用{n}羽毛解锁'],
  revive:['Reklam izle, devam et','Watch ad to continue','Ver anuncio y seguir','看广告继续'],dbl:['Reklam izle, ödülü ikiye katla','Watch ad, double reward','Ver anuncio, doble premio','看广告奖励翻倍'],
- sound:['Ses','Sound','Sonido','声音'],on:['Açık','On','Sí','开'],off:['Kapalı','Off','No','关'],control:['Kontrol','Controls','Control','操作'],
+ sound:['Ses','Sound','Sonido','声音'],music:['Müzik','Music','Música','音乐'],on:['Açık','On','Sí','开'],off:['Kapalı','Off','No','关'],control:['Kontrol','Controls','Control','操作'],
  tilt:['Telefonu eğ','Tilt phone','Inclinar','倾斜手机'],drag:['Parmakla kaydır','Drag finger','Deslizar','手指滑动'],side:['Sol / sağ dokun','Tap left / right','Tocar izq. / der.','点左/右'],
  language:['Dil','Language','Idioma','语言'],legal:['Yasal Bilgiler','Legal','Legal','法律信息'],about:['Hakkında','About','Acerca de','关于'],back:['Geri','Back','Atrás','返回'],howto:['Nasıl oynanır','How to play','Cómo jugar','玩法'],
  chars:['Karakter','Heroes','Héroes','角色'],villains:['Kötüler','Villains','Villanos','反派'],themes:['Temalar','Themes','Temas','主题'],packs:['Paketler','Packs','Packs','礼包'],

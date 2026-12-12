@@ -179,6 +179,7 @@ h2{margin:0;font-family:var(--disp);font-weight:400;font-size:30px;color:var(--y
 .toast{top:24%;font-size:20px;-webkit-text-stroke:5px var(--navy)}
 .note{font-size:12px;padding:5px 11px;background:rgba(11,42,92,.8);bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
 #settings .setcard{max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#settings .setrow{flex-wrap:wrap}#settings .setrow>*{flex:1 1 40%}#restoreB2{width:100%}
+#over .big{transition:opacity .2s}#over.wait .big{opacity:.45}
 #settings .setrow>[data-flixprivacy]{order:3;flex-basis:100%}
 /* small phones (iPhone SE 1st gen, 320x568): the whole card incl. "Geri" fits without scrolling */
 @media (max-height:700px){#settings{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
@@ -266,6 +267,7 @@ h2{margin:0;font-family:var(--disp);font-weight:400;font-size:30px;color:var(--y
   <div class="scr dim" id="settings" hidden>
     <div class="card setcard"><h2 data-t="settings"></h2>
       <div class="set"><span data-t="sound"></span><div class="seg" id="segSnd"><button data-v="0" data-t="on"></button><button data-v="1" data-t="off"></button></div></div>
+      <div class="set"><span data-t="music"></span><div class="seg" id="segMus"><button data-v="1" data-t="on"></button><button data-v="0" data-t="off"></button></div></div>
       <div class="set"><span data-t="control"></span><div class="seg" id="segCtl"><button data-v="tilt" data-t="tilt"></button><button data-v="drag" data-t="drag"></button><button data-v="side" data-t="side"></button></div></div>
       <div id="tiltNote" hidden></div>
       <div class="set"><span data-t="language"></span><div class="seg" id="segLang"><button data-v="tr">Türkçe</button><button data-v="en">English</button><button data-v="es">Español</button><button data-v="zh">中文</button></div></div>

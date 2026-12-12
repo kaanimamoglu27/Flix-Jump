@@ -11,5 +11,5 @@ fonts+=''.join(f"@font-face{{font-family:{n};src:url(data:font/woff2;base64,{b64
 s=R('index.src.html')
 s=s.replace('/*FONTS*/',fonts)
 s=s.replace('<script>/*LOGO*/</script>','<script>const LOGO="data:image/png;base64,'+b64(os.path.join(D,'logo.png'))+'";</script>')
-s=s.replace('/*AUDIO*/',R('audio_novahop.js')).replace('/*LEGAL*/',R('flix-legal.js')).replace('/*THEME_BASE*/',R('theme_base.js')+'\n'+R('theme_extra.js')).replace('/*LEVELS*/',R('levels.js')).replace('/*THEME*/',R('theme.js')).replace('/*GAME*/',R('game.js'))
+s=s.replace('/*AUDIO*/',R('flix-ses.js')+'\n'+R('audio.js')).replace('/*LEGAL*/',R('flix-legal.js')).replace('/*THEME_BASE*/',R('theme_base.js')+'\n'+R('theme_extra.js')).replace('/*LEVELS*/',R('levels.js')).replace('/*THEME*/',R('theme.js')).replace('/*GAME*/',R('game.js'))
 out=os.path.join(D,'..','index.html');open(out,'w',encoding='utf-8').write(s);print(out,len(s))

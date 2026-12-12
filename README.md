@@ -2,6 +2,13 @@
 
 Flix oyuncaklarının dikey zıplama oyunu. 20 bölüm (her 5 bölümde bir patron), sonsuz mod, 9 görsel tema, karakter ve kötü karakter kostümleri, 4 dil (TR, EN, ES, ZH).
 
+## 1.3.7 (2026-12-12)
+- **Yeni ses ve müzik:** Nova Hop'un bip motoru kalktı. Oyunun kendi müziği: dokuz sekizlik, üç sekişli bir ölçü; çelik tava, ağız tamburası, bongo ve teneke düdük. Menü, bölüm, sonsuz mod ve patron için ayrı parça; yükseldikçe düzen dolar. Kod: `src/flix-ses.js` (motor) ve `src/audio.js` (çalgılar, parçalar, efektler).
+- Ayarlar'da sesten ayrı **Müzik** düğmesi (4 dilde).
+- **Reklam kuralı:** tur arası reklam sonuç ekranı gelir gelmez kendiliğinden açılıyordu; artık yalnızca sonuç ekranındaki bir düğmeye basınca çıkabiliyor. Düğmeler ilk 1 saniye kilitli.
+- Reklamla devam edilen tur iki tur sayılmıyor.
+- Sürüm: `VERSION` 1.3.7. TestFlight iş akışının varsayılanı 1.3.6 kaldı; başlatırken 1.3.7 yazılmalı.
+
 ## 1.3.6 (2026-11-18)
 - **Sonsuz mod kilitlenmesi düzeldi:** bir sıranın tek platformu bulut (tek kullanımlık) olabiliyordu; bulut kaybolunca bir sonraki sağlam platform ~270 px yukarıda kalıyordu (zıplama ~160 px), sonsuz modda lav olmadığı için oyuncu sonsuza kadar takılıyordu. Platform üretimi artık iki sağlam platform (normal, buz, hareketli, yanıp sönen, bitiş) arasındaki farkı zıplama yüksekliğinin altında tutuyor; bulut ve cam sayılmıyor. Sonsuz modda düşük yerçekimi bölgesi bitince önceden üretilmiş geniş aralıklara ara platform ekleniyor. Bölüm modundaki aynı sorun (4, 7, 13, 19) da düzeldi.
 - Duraklat → **Ana menü** ya da **Yeniden başla** ile çıkınca o turda toplanan altın ve tüyler artık kaybolmuyor (bir kez veriliyor; oyun bitmiş, devam edilmiş turlarda çift verilmiyor).
@@ -34,4 +41,4 @@ Flix oyuncaklarının dikey zıplama oyunu. 20 bölüm (her 5 bölümde bir patr
 Ödüllü reklam: düşünce bir kez devam etme ve bölüm sonu ödülünü ikiye katlama. Geçiş reklamı: her 3 oyunda bir. "Reklamsız oyna" paketi geçiş reklamlarını kapatır.
 
 ## Lisans notu
-Fizik, platform üretimi, kamera ve ses motoru Nova Hop projesinden uyarlanmıştır (ISC, © 2025-2026 Nikhil Rana), bkz. `src/LICENSE_novahop.txt`. Çizimler, karakterler, bölümler ve arayüz Flix'e aittir.
+Fizik, platform üretimi ve kamera Nova Hop projesinden uyarlanmıştır (ISC, © 2025-2026 Nikhil Rana), bkz. `src/LICENSE_novahop.txt`. Çizimler, karakterler, bölümler ve arayüz Flix'e aittir.

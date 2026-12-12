@@ -1,15 +1,15 @@
 /* Flix Jump · oyun döngüsü.
-   Zıplama fiziği, platform üretimi, kamera ve ses motoru Nova Hop'tan uyarlandı
+   Zıplama fiziği, platform üretimi, kamera Nova Hop'tan uyarlandı; ses ve müzik Flix'indir (flix-ses.js, audio.js)
    (github.com/nikhilrana2715/Doodle-Jump-website-Game, ISC License, © 2025-2026 Nikhil Rana). */
 'use strict';
-const VERSION='1.3.6';
+const VERSION='1.3.7';
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const rand=(a,b)=>a+Math.random()*(b-a),chance=p=>Math.random()<p,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const GRAV=0.42,JUMP=-11.6,SPRING_V=-19.5,MAX_FALL=15,GW=390;
 let GH=844;
 // ---------- save
 const SAVE_KEY='flixJump1';
-let save={coins:0,tuy:0,best:0,bestEndless:0,skins:['kraliyet'],skin:'kraliyet',themes:['water'],theme:'water',muted:false,ctl:'tilt',enSkins:['none'],enSkin:'none',lang:null,how:false,noads:false,done:0,open:1,runs:0,tx:[]};
+let save={coins:0,tuy:0,best:0,bestEndless:0,skins:['kraliyet'],skin:'kraliyet',themes:['water'],theme:'water',muted:false,music:true,ctl:'tilt',enSkins:['none'],enSkin:'none',lang:null,how:false,noads:false,done:0,open:1,runs:0,tx:[]};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 if(!save.lang){const l=(navigator.language||'tr').slice(0,2).toLowerCase();save.lang=LANGS.includes(l)?l:'en';}
@@ -132,7 +132,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='p
 // ---------- actions
 function shoot(){if(state!=='play'||PL.dead)return;fireCd=15;PL.throwT=10;let vx=PL.vx*.2,vy=-14,bd=1e9,tg=null;for(const e of (boss&&!boss.dead?ens.concat([boss]):ens)){if(e.dead||e.y>PL.y-20||e.y<camY-10)continue;const d=Math.hypot(e.x-PL.x,e.y-PL.y);if(d<bd){bd=d;tg=e;}}
   if(tg){const dx=tg.x-PL.x,dy=tg.y-(PL.y-30),m=Math.hypot(dx,dy)||1;vx=dx/m*14;vy=Math.min(dy/m*14,-10);if(Math.abs(dx)>6)PL.face=dx>0?1:-1;}
-  shots.push({x:PL.x+PL.face*14,y:PL.y-30,vx,vy,rot:0});Sfx.click();}
+  shots.push({x:PL.x+PL.face*14,y:PL.y-30,vx,vy,rot:0});Sfx.shoot();}
 function doSuper(){if(state!=='play'||PL.dead||superCh<1)return;superCh=0;updSuper();Sfx.power();vib(40);shake=10;toast(t('super'));
   for(let i=0;i<14;i++)shots.push({x:rand(20,GW-20),y:camY+GH+rand(0,80),vx:0,vy:-rand(15,19),rot:rand(0,6),big:true});PL.wing=Math.max(PL.wing,80);}
 function updSuper(){const b=$('#superB');b.style.setProperty('--ch',Math.round(superCh*100)+'%');b.classList.toggle('ready',superCh>=1);}
@@ -236,6 +236,7 @@ function update(){
     quipTick();
     if(goalY!=null&&PL.y<goalY-140)winLevel();
     if(PL.y-PL.r>camY+GH)die(true);
+    if(tick%30===0&&!(boss&&!boss.dead))Sfx.level(mode==='endless'?Math.min(1,.2+alt/12000):.15+.8*Math.min(1,alt/LV.alt));
     updHUD();
   }else if(state==='dying'){dyingT++;camY=lerp(camY,PL.y-GH*.5,.06);if(dyingT>60)gameOver();}
   else if(state==='win'){winT++;PL.wing=5;camY=lerp(camY,camY-2,.5);if(winT===70)finishWin();}
@@ -267,7 +268,7 @@ function bridgeGaps(){const lim=reachMax(),f=F();
   while(lastSolidY-topGenY>step){const w=snapW(rand(70,86)),y=lastSolidY-step;plats.push(mkPlat(rand(6,GW-w-6),y,w,f.ice?'ice':'n'));lastSolidY=y;}}
 function updateBoss(playing){
   if(playing&&!boss&&LV.boss&&mode==='level'&&alt>=LV.alt){const B=BOSS[LV.boss];boss={kind:LV.boss,x:GW/2,y:camY-220,hp:bossKeep[LV.n]||B.hp,max:B.hp,t:0,dead:false,flash:0,vy:0,rot:0,vis:true,a:1};
-    $('#bossBar').hidden=false;$('#bossF').style.width=(boss.hp/boss.max*100)+'%';$('#bossN').textContent=t('b_'+LV.boss);toast(t('b_'+LV.boss)+'!');Sfx.zone();shake=8;PL.shield=1;}
+    $('#bossBar').hidden=false;$('#bossF').style.width=(boss.hp/boss.max*100)+'%';$('#bossN').textContent=t('b_'+LV.boss);toast(t('b_'+LV.boss)+'!');Sfx.boss();shake=8;PL.shield=1;}
   if(!boss)return;
   if(boss.dead){boss.vy+=.35;boss.y+=boss.vy;boss.rot+=.06;winT++;if(winT>90&&state==='play')winLevel();return;}
   boss.t++;if(boss.flash>0)boss.flash--;const b=boss,ty=camY+150,low=b.hp<b.max*.45;
@@ -290,8 +291,8 @@ function updateBoss(playing){
 }
 const bossKeep={};
 function bossHit(n){if(!boss||boss.dead)return;boss.hp-=n;bossKeep[LV.n]=Math.max(4,boss.hp);if(boss.hp<=0)delete bossKeep[LV.n];boss.flash=8;Sfx.stomp();shake=5;sparkle(boss.x,boss.y-20,8,[TH.C.yellow,TH.C.white,TH.C.purple]);parts.push({burst:true,x:boss.x+rand(-20,20),y:boss.y-30,life:14,max:14});
-  $('#bossF').style.width=Math.max(0,boss.hp/boss.max*100)+'%';
-  if(boss.hp<=0){boss.dead=true;boss.vy=-6;boss.a=1;bonus+=500;popup(GW/2,boss.y-80,t('bossDown'),'#ffc20e',24);Sfx.best();vib(60);orbs=[];shake=14;winT=0;
+  $('#bossF').style.width=Math.max(0,boss.hp/boss.max*100)+'%';Sfx.level(1-boss.hp/boss.max*.6);
+  if(boss.hp<=0){boss.dead=true;boss.vy=-6;boss.a=1;bonus+=500;Sfx.song('climb');popup(GW/2,boss.y-80,t('bossDown'),'#ffc20e',24);Sfx.best();vib(60);orbs=[];shake=14;winT=0;
     for(const e of ens)if(!e.dead){e.dead=true;e.vy=-3;}}}
 function score(){return Math.floor(alt/10)+bonus;}
 function die(fall){if(PL.dead||state!=='play')return;PL.dead=true;state='dying';dyingT=0;fireHeld=false;vib(80);PL.fell=fall;if(fall)Sfx.fall();else{Sfx.hit();PL.vy=-8;}}
@@ -307,18 +308,24 @@ function settle(won){
 }
 // Pause → Menu / Restart: the coins and feathers picked up so far are kept (once; a finished run has settled already).
 function settleQuit(){if(!runSettled&&(mode==='level'||mode==='endless')&&PL&&(state==='paused'||state==='play'))settle(false);}
+// The player is still tapping when the result comes up: for 1 s the taps fall on nothing. An ad between runs shows only after
+// the player leaves the result with a button, never by itself.
+let overAt=0,leaving=false;
+function openOver(){overButtons();$('#hud').hidden=true;show('#over');Sfx.level(0);overAt=performance.now();leaving=false;const o=$('#over');o.classList.add('wait');clearTimeout(openOver.t);openOver.t=setTimeout(()=>o.classList.remove('wait'),1000);}
+$('#over').addEventListener('click',e=>{if(performance.now()-overAt<995||leaving){e.stopPropagation();e.preventDefault();}},true);
+function leaveOver(fn){if(leaving)return;leaving=true;Ads.maybeInterstitial().then(()=>{leaving=false;fn();});}
 function overButtons(){
   const ad=$('#adB'),mb=$('#mainB');$('#againB').hidden=false;
   if(lastWon){ad.hidden=doubled;ad.textContent=t('dbl');ad.onclick=()=>Ads.rewarded().then(ok=>{if(!ok)return;doubled=true;save.coins+=lastGain.c;save.tuy+=lastGain.t;persist();fillOver(lastGain.c*2,lastGain.t*2);ad.hidden=true;Sfx.unlock();});
     const nx=LV.n+1;
-    if(nx>20){mb.hidden=false;mb.textContent=t('endless');mb.onclick=goEndless;$('#againB').hidden=true;} // all 20 done: on to Endless, not level 20 again
+    if(nx>20){mb.hidden=false;mb.textContent=t('endless');mb.onclick=()=>leaveOver(goEndless);$('#againB').hidden=true;} // all 20 done: on to Endless, not level 20 again
     else{mb.hidden=false;const open=save.open>=nx;mb.innerHTML=open?t('next'):`${t('unlockFor',{n:levelCost(nx)})} <canvas class="ic ic-tuy" width="44" height="44"></canvas>`;drawIcons();
-      mb.onclick=()=>{if(save.open>=nx)return goLevel(nx);tryUnlock(nx,()=>goLevel(nx));};}
+      mb.onclick=()=>{if(save.open>=nx)return leaveOver(()=>goLevel(nx));tryUnlock(nx,()=>leaveOver(()=>goLevel(nx)));};}
   }else{
     mb.hidden=true;ad.hidden=revived||mode==='menu';ad.textContent=t('revive');ad.onclick=()=>Ads.rewarded().then(ok=>{if(ok)revive();});
   }
 }
-function gameOver(){state='over';Sfx.over();settle(false);$('#overT').textContent=t(PL.fell?'fell':'hit');$('#overSub').textContent=mode==='endless'?t('endless'):t('level')+' '+LV.n+' · '+lvName(LV.n);overButtons();$('#hud').hidden=true;show('#over');Ads.maybeInterstitial();}
+function gameOver(){state='over';Sfx.over();settle(false);$('#overT').textContent=t(PL.fell?'fell':'hit');$('#overSub').textContent=mode==='endless'?t('endless'):t('level')+' '+LV.n+' · '+lvName(LV.n);openOver();}
 function winLevel(){if(state!=='play')return;ckLv=0;state='win';winT=0;fireHeld=false;Sfx.best();vib(40);for(let i=0;i<40;i++)part({x:rand(0,GW),y:camY+rand(0,GH*.6),vx:rand(-2,2),vy:rand(-1,3),g:.08,life:rand(50,90),size:rand(4,7),color:[TH.C.blue,TH.C.green,TH.C.yellow,TH.C.red][i%4],sq:true,drag:.99});}
 let oldSky=null,skyFade=0;
 function carryOn(nx){ // next level without a cut: same run keeps going up, the sky fades over
@@ -335,10 +342,10 @@ function finishWin(){const nx=LV.n+1,n0=LV.n;settle(true);
   if(nx<=20){const cost=levelCost(nx);if(save.open<nx&&save.tuy>=cost){save.tuy-=cost;save.open=nx;persist();}
     if(save.open>=nx){popup(PL.x,PL.y-70,t('done'),'#ffc20e',24);note('+'+lastGain.c+' '+t('coinsWon')+' · +'+lastGain.t+' '+t('tuy'));return carryOn(nx);}}
   const all=n0===20;
-  irisDo(PL,()=>{state='over';$('#overT').textContent=t(all?'allDone':'done');$('#overSub').textContent=all?t('allDoneSub'):t('level')+' '+LV.n+' · '+lvName(LV.n);if(all){Sfx.best();sparkle(PL.x,PL.y,30,[TH.C.yellow,TH.C.white,TH.C.pink]);}overButtons();$('#hud').hidden=true;show('#over');Ads.maybeInterstitial();});}
+  irisDo(PL,()=>{state='over';$('#overT').textContent=t(all?'allDone':'done');$('#overSub').textContent=all?t('allDoneSub'):t('level')+' '+LV.n+' · '+lvName(LV.n);if(all){Sfx.best();sparkle(PL.x,PL.y,30,[TH.C.yellow,TH.C.white,TH.C.pink]);}openOver();});}
 function revive(){revived=true;const p=plats.filter(q=>q.type!=='glass'&&!q.broken&&q.y>camY+GH*.3&&q.y<camY+GH*.9)[0];
   PL.dead=false;PL.rot=0;PL.x=p?p.x+p.w/2:GW/2;PL.y=(p?p.y:camY+GH*.6)-80;PL.vy=JUMP;PL.wing=70;PL.shield=1;PL.inv=90;camY=Math.min(camY,PL.y-GH*.5);lavaY=Math.max(lavaY,camY+GH+260);
-  save.coins-=lastGain.c;save.tuy-=lastGain.t;persist();runSettled=false;state='play';show(null);$('#hud').hidden=false;}
+  save.coins-=lastGain.c;save.tuy-=lastGain.t;save.runs--;persist();runSettled=false;if(boss&&!boss.dead)Sfx.song('boss');state='play';show(null);$('#hud').hidden=false;}
 // ---------- render
 function blit(s,x,y,o){
   if(!s)return;const sy0=y-camY;
@@ -423,7 +430,7 @@ function curLevel(){return clamp(Math.min(save.open,save.done+1),1,20);}
 function enName(id){const li=Math.max(0,LANGS.indexOf(save.lang));return STR.ensk[id][li];}
 function refreshMenu(){wallet();const n=curLevel();$('#playSub').textContent=t('level')+' '+n+' · '+lvName(n);
   const eb=$('#endB'),open=save.done>=5;$('#endT').textContent=t('endless');$('#playT').textContent=t('play');eb.disabled=false;eb.classList.toggle('locked',!open);eb.title=open?'':t('endlessLock');}
-function begin(){Sfx.init();hudCache={};$('#bossBar').hidden=true;$('#prog').hidden=mode!=='level';
+function begin(){Sfx.init();Sfx.song(mode==='endless'?'endless':'climb');Sfx.level(.2);hudCache={};$('#bossBar').hidden=true;$('#prog').hidden=mode!=='level';
   $('#best').textContent=t('best')+' '+(mode==='endless'?save.bestEndless:save.best);
   const pi=$('#progIc');pi.getContext('2d').clearRect(0,0,52,52);if(mode==='level'){if(LV.boss)sprInto(pi,TH.spr[BOSS[LV.boss].spr],.28,26,30);else sprInto(pi,TH.spr.goal,.36,26,44);}
   $('#progF').style.height='0%';show(null);$('#hud').hidden=false;updSuper();state='play';runSettled=false;updHUD();}
@@ -433,13 +440,13 @@ function goLevel(n){if(save.ctl==='tilt')enableTilt();
   irisDo(state==='menu'?PL:null,()=>{startLevel(n);
     introBanner(t(LV.boss?'bossLv':'level')+' '+n,lvName(n));});}
 function goEndless(){if(save.ctl==='tilt')enableTilt();irisDo(PL,()=>{mode='endless';segN=0;const L=LEVELS[0];LV=Object.assign({},L,{boss:null,alt:1e9,en:{zombie:.5,bat:.4}});TH.setLevel(LV,GW,GH);resetWorld();begin();introBanner(t('endless'),'');});}
-function toMenu(){irisDo(null,()=>{state='menu';mode='menu';LV=LEVELS[curLevel()-1];TH.setLevel(LV,GW,GH);resetWorld();$('#hud').hidden=true;refreshMenu();show('#menu');},true);}
-function pauseGame(){if(state!=='play')return;state='paused';fireHeld=false;show('#pause');}
+function toMenu(){irisDo(null,()=>{state='menu';mode='menu';LV=LEVELS[curLevel()-1];TH.setLevel(LV,GW,GH);resetWorld();$('#hud').hidden=true;refreshMenu();show('#menu');Sfx.song('menu');},true);}
+function pauseGame(){if(state!=='play')return;state='paused';fireHeld=false;Sfx.level(0);show('#pause');}
 function playNow(){if(!save.how){save.how=true;persist();return openHow(()=>goLevel(curLevel()));}goLevel(curLevel());}
 $('#playB').onclick=playNow;
-$('#againB').onclick=()=>mode==='endless'?goEndless():goLevel(LV.n);$('#rstB').onclick=()=>{settleQuit();mode==='endless'?goEndless():goLevel(LV.n);};
+$('#againB').onclick=()=>leaveOver(()=>mode==='endless'?goEndless():goLevel(LV.n));$('#rstB').onclick=()=>{settleQuit();mode==='endless'?goEndless():goLevel(LV.n);};
 $('#resB').onclick=()=>{state='play';show(null);};
-$('#pauseB').onclick=pauseGame;$('#pMenuB').onclick=()=>{settleQuit();toMenu();};$('#oMenuB').onclick=toMenu;
+$('#pauseB').onclick=pauseGame;$('#pMenuB').onclick=()=>{settleQuit();toMenu();};$('#oMenuB').onclick=()=>leaveOver(toMenu);
 $('#endB').onclick=()=>{if(save.done>=5)return goEndless();Sfx.deny&&Sfx.deny();const d=Math.min(save.done,5),nx=Math.min(5,save.done+1);
   confirmBox(t('endless'),`<div class="elk"><b>${t('endlessLock')}</b><div class="bar"><i style="width:${d/5*100}%"></i></div><small>${t('endlessProg',{a:d})}</small>${t('endlessHow',{n:nx})}</div>`,()=>goLevel(curLevel()));$('#mOk').textContent=t('play');};
 $('#shopB').onclick=()=>openShop();$('#shopBack').onclick=()=>{refreshMenu();show('#menu');};
@@ -447,8 +454,9 @@ let setFrom='#menu';function openSet(from){setFrom=from;updSet();tiltNote();show
 $('#setB2').onclick=()=>openSet('#menu');$('#pSetB').onclick=()=>openSet('#pause');$('#setBack').onclick=()=>show(setFrom);$('#restoreB2').onclick=restorePurchases;
 function tiltNote(){const n=$('#tiltNote');if(save.ctl!=='tilt'){n.hidden=true;return;}n.hidden=false;n.textContent=t('tiltChk');setTimeout(()=>{n.textContent=t(tiltSeen?'tiltOk':'tiltNo');},900);}
 $('#lvB').onclick=()=>{renderLevels();show('#lvls');};$('#lvBack').onclick=()=>{refreshMenu();show('#menu');};
-function seg(id,cur,fn){$$(id+' button').forEach(b=>{b.classList.toggle('on',b.dataset.v===String(cur));b.onclick=()=>{fn(b.dataset.v);persist();updSet();};});}
+function seg(id,cur,fn){$$(id+' button').forEach(b=>{b.classList.toggle('on',b.dataset.v===String(cur));b.onclick=()=>{fn(b.dataset.v);persist();updSet();Sfx.click();};});}
 function updSet(){seg('#segSnd',save.muted?1:0,v=>{save.muted=v==='1';if(!ENSKINS[save.enSkin])save.enSkin='none';ENSKIN=save.enSkin;Sfx.setMuted(save.muted);});
+  seg('#segMus',save.music?1:0,v=>{save.music=v==='1';Sfx.setMusic(save.music);});
   seg('#segCtl',save.ctl,v=>{save.ctl=v;tiltWarned=false;if(v==='tilt')enableTilt();tiltNote();$('#h1t').textContent=t(v==='tilt'?'h1':'h1d');});
   seg('#segLang',save.lang,v=>{save.lang=v;applyLang();});}
 // how to play
@@ -480,10 +488,11 @@ const Ads={
   // first 45 s or within 60 s of a rewarded ad); a rewarded button with no AdMob ad ready shows the FLIX toy ad and still rewards.
   lastI:Date.now()-15000,lastR:0,
   house(res){const a=$('#ad');a.hidden=false;let n=3;$('#adN').textContent=n;const iv=setInterval(()=>{n--;$('#adN').textContent=n;if(n<=0){clearInterval(iv);a.hidden=true;res(true);}},700);},
-  rewarded(){return new Promise(res=>{
+  rewarded(){if(leaving)return Promise.resolve(false);leaving=true;return new Promise(r0=>{const res=v=>{leaving=false;r0(v);};
     if(window.FlixAds){FlixAds.showRewarded(6000).then(r=>{Ads.lastR=Date.now();if(r==='unavailable')Ads.house(res);else res(r==='rewarded');});return;}
     Ads.house(res);});},
-  maybeInterstitial(){if(save.noads||!window.FlixAds)return;const now=Date.now();if(save.runs%2!==0||now-Ads.lastI<60000||now-Ads.lastR<60000)return;Ads.lastI=now;FlixAds.showInterstitial();},
+  maybeInterstitial(){if(save.noads||!window.FlixAds)return Promise.resolve();const now=Date.now();if(save.runs%2!==0||now-Ads.lastI<60000||now-Ads.lastR<60000)return Promise.resolve();
+    return Promise.resolve(FlixAds.showInterstitial()).then(ok=>{if(ok)Ads.lastI=Date.now();},()=>{});},
 };
 // ---------- shop
 let shopTab='skin';
@@ -607,7 +616,7 @@ function renderShop(){
 FlixLegal.init({game:'ziplama',name:'Flix Jump',version:VERSION,oss:['Nova Hop (ISC, Nikhil Rana)','Baloo 2, Luckiest Guy, Press Start 2P, Cinzel Decorative (SIL OFL)'],
   beforeOpen:()=>{if(state==='play')pauseGame();}});
 $$('#hudLogo,#menuLogo,#adLogo').forEach(i=>i.src=LOGO);
-Sfx.setMuted(save.muted);if(save.noads&&window.FlixAds)FlixAds.setAdsRemoved(true);
+Sfx.setMusic(save.music);Sfx.setMuted(save.muted);Sfx.song('menu');if(save.noads&&window.FlixAds)FlixAds.setAdsRemoved(true);
 if(window.FlixNative&&FlixNative.flush)try{FlixNative.flush();}catch(e){}
 if(!THEMES[save.theme]||!save.themes.includes(save.theme))save.theme='water';
 if(!SKINS[save.skin])save.skin='kraliyet';

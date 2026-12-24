@@ -14,7 +14,7 @@ def ok(c, name):
     global passed
     if c: passed += 1; print('ok  ', name)
     else: failed.append(name); print('FAIL', name)
-SKU = {'jump_tuy_100': 19.99, 'jump_tuy_300': 49.99, 'jump_tuy_800': 99.99, 'jump_tuy_2000': 199.99, 'jump_coin_5000': 29.99, 'jump_themes_all': 349.99, 'jump_noads': 79.99, 'skin_golge': 59.99, 'jump_theme_clay': 49.99, 'jump_theme_nes': 69.99}
+SKU = {'jump_tuy_100': 19.99, 'jump_tuy_300': 49.99, 'jump_tuy_800': 99.99, 'jump_tuy_2000': 199.99, 'jump_coin_5000': 29.99, 'jump_themes_all': 349.99, 'jump_noads': 79.99, 'skin_golge': 59.99, 'jump_theme_clay': 49.99, 'jump_theme_gameboy': 69.99, 'jump_theme_orig': 59.99}
 def mock(platform='ios', products=None, share='ok'):
     """The phone's side only: the game's own ads.js, native-bridge.js, flix-share.js and flix-review.js run unchanged."""
     return """(()=>{const PR=%s,ST={files:[],shares:[],review:0};window.__ST=ST;const L=()=>({remove(){}});
@@ -81,13 +81,13 @@ def t_card(b):
         ok(g.ev("()=>state==='over'&&!leaving&&!document.getElementById('shareB').disabled"), name + ': buttons work again'); g.close(name)
     for dn in ('se', 'max'):
         for l in LANGS:
-            g = Game(b, dn, mock(products=SKU), {**BASE_SAVE, 'lang': l, 'skin': 'noel', 'theme': 'clay'}); g.win(7); ok(g.ev("()=>state==='over'&&lastWon"), l + ': level 7 result'); bad = g.ev(FIT); ok(not bad, '%s %s: win result fits %s' % (l, dn, bad)); g.shot('kazandi-%s-%s' % (l, dn))
+            g = Game(b, dn, mock(products=SKU), {**BASE_SAVE, 'lang': l, 'skin': 'noel', 'theme': 'clay'}); g.win(14); ok(g.ev("()=>state==='over'&&lastWon"), l + ': level 14 result'); bad = g.ev(FIT); ok(not bad, '%s %s: win result fits %s' % (l, dn, bad)); g.shot('kazandi-%s-%s' % (l, dn))
             if dn == 'max': g.tap('#shareB'); g.w(2000); (OUT / ('kart-%s-win.png' % l)).write_bytes(base64.b64decode(g.ev("()=>__ST.files[0].data")))
             g.close('win %s %s' % (l, dn))
 def t_modes(b):
     for m, want in (('cancel', False), ('fail', True)):
-        g = Game(b, 'big', mock(products=SKU, share=m), {**BASE_SAVE, 'lang': 'tr'}); g.win(7); g.tap('#shareB'); g.w(1500); t = g.ev("()=>[...document.querySelectorAll('.note')].map(e=>e.textContent).join('|')"); ok(('Paylaşılamadı' in t) == want, 'share %s: message "%s"' % (m, t)); g.shot('paylas-' + m); g.close(m)
-    g = Game(b, 'big', save={**BASE_SAVE, 'lang': 'tr'}, url='index.html'); g.win(7); g.ev("()=>{navigator.canShare=undefined}")
+        g = Game(b, 'big', mock(products=SKU, share=m), {**BASE_SAVE, 'lang': 'tr'}); g.win(14); g.tap('#shareB'); g.w(1500); t = g.ev("()=>[...document.querySelectorAll('.note')].map(e=>e.textContent).join('|')"); ok(('Paylaşılamadı' in t) == want, 'share %s: message "%s"' % (m, t)); g.shot('paylas-' + m); g.close(m)
+    g = Game(b, 'big', save={**BASE_SAVE, 'lang': 'tr'}, url='index.html'); g.win(14); g.ev("()=>{navigator.canShare=undefined}")
     with g.page.expect_download(timeout=20000) as d: g.tap('#shareB')
     ok(d.value.suggested_filename == 'flix-jump.png', 'web without a share window: the card is downloaded'); g.close('web')
     g = Game(b, 'big', mock(products=SKU), {**BASE_SAVE, 'lang': 'tr'}); g.ev("()=>{startLevel(3);}"); g.w(300); g.ev("()=>{alt=LV.alt*.1;die(true);}"); g.w(2600); ok(g.ev("()=>state==='over'&&document.getElementById('shareB').hidden"), 'no share button for a very short run'); g.close('short')

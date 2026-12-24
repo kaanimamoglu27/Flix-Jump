@@ -5,7 +5,7 @@ Flix oyuncaklarının dikey zıplama oyunu. 20 bölüm (her 5 bölümde bir patr
 ## 1.4.0 (2026-12-24)
 - **Meydan okuma kartı:** sonuç ekranında ikinci derecede "Arkadaşına meydan oku" düğmesi (4 dilde). Kart (`src/card.js`, 1080x1350) biten turun kendi verisiyle, oyuncunun seçtiği tema ve kostümle çizilir: Sonsuz modda skor (rekorsa "YENİ REKOR!"), biten bölümde tepedeki bayrak, düşülen bölümde kulenin gerçekten çıkılan yüzdesi (%30 altında düğme çıkmaz). Paylaşım köprüsü `app/www/flix-share.js`: uygulamada telefonun paylaşım penceresi, web'de tarayıcınınki ya da indirme. Paylaşana ödül yok; paylaşım açıkken reklam ve puan penceresi çıkmaz.
 - **Puan penceresi:** reklam sırasından ayrıldı (`app/www/flix-review.js`), sonuç ekranında mağazanın kendi penceresi.
-- **Mağaza:** uygulamada fiyatı mağazadan gelmeyen ürün artık "…" düğmesiyle durmuyor, hiç gösterilmiyor; hiç ürün yoksa (Google Play) Paketler sekmesi her şeyin oynayarak açılabildiğini söylüyor. "En çok satan" etiketi kalktı, "%20 fazla" gibi etiketler o anki mağaza fiyatından hesaplanıyor. "Tek seferlik ödeme, abonelik yok." yazısı eklendi.
+- **Mağaza:** uygulamada fiyatı mağazadan gelmeyen ürün artık "…" düğmesiyle durmuyor, hiç gösterilmiyor; hiç ürün yoksa (Google Play) Paketler sekmesi kostüm, tema ve bölümlerin oynayarak açıldığını söylüyor. "En çok satan" etiketi kalktı, "%20 fazla" gibi etiketler o anki mağaza fiyatından hesaplanıyor. "Tek seferlik ödeme, abonelik yok." yazısı eklendi.
 - iOS: `tr/en/es/zh-Hans.lproj` ve `PrivacyInfo.xcprivacy` (`app/tools/ios_langs.py`). Yeni eklentiler: `@capacitor/share`, `@capacitor/filesystem`.
 - Test: `app/tools/test_14.py` (Playwright, gerçek Chrome).
 - Sürüm: `VERSION` ve TestFlight iş akışı varsayılanı 1.4.0.

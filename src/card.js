@@ -15,13 +15,13 @@ function drawCard(){
   const sh=TH.sky.height*W/TH.sky.width;x.drawImage(TH.sky,0,Math.min(0,H-230-sh)*.6,W,sh);if(sh<H)x.drawImage(TH.sky,0,0,W,H);
   if(TH.city)x.drawImage(TH.city,0,1130-TH.cityH*u,W,TH.cityH*u);
   // the tower: platforms up to the hero are solid, the way still to go is faint
-  const end=mode==='endless',top=end?-120:330,bot=1010,p=end?1:lastWon?1:pctUp()/100,hy=end?500:lastWon?top:Math.max(top+250,bot-(bot-top)*p), /* kept clear of the flag */X=i=>[838,700,900,760,930,730][i%6],step=end?170:136;
+  const end=mode==='endless',top=end?-120:330,bot=1010,p=end?1:lastWon?1:pctUp()/100,hy=end?500:lastWon?top:Math.max(top+300,bot-(bot-top)*p), /* kept clear of the flag */X=i=>[838,700,900,760,930,730][i%6],step=end?170:136;
   const st=[];for(let y=bot,i=0;y>=(end?-60:top+70);y-=step,i++)st.push([X(i),y]);
   const below=st.filter(q=>q[1]>hy+60),hx=lastWon&&!end?800:below.length?(below[below.length-1][0]+820)/2:820,trail=below.concat([[hx,hy+40]]);
   x.setLineDash([4,24]);x.lineCap='round';x.lineWidth=11;x.strokeStyle=mono?edge:'rgba(255,255,255,.9)';x.beginPath();trail.forEach((q,i)=>{if(!i)return x.moveTo(q[0],q[1]-24);const a=trail[i-1];x.quadraticCurveTo((a[0]+q[0])/2,Math.min(a[1],q[1])-110,q[0],q[1]-24);});x.stroke();x.setLineDash([]);
   if(!end){const g=TH.getPlat('move',96);spr(g,662,top+64,u*1.02);spr(TH.spr.goal,905,top+62,u*.95,{a:1});}
   st.forEach((q,i)=>spr(TH.getPlat(i%4===3?'ice':'n',72),q[0]-36*u*.9,q[1],u*.9,{a:q[1]>hy+60?1:.5}));
-  if(end||hy>top+330){const e=TH.spr.bat;spr(e,985,Math.max(260,hy-190),u*.7,{a:.95});}
+  if(end||hy>top+380){const e=TH.spr.bat;spr(e,985,Math.max(260,hy-190),u*.7,{a:.95});}
   const big=Object.assign(Object.create(TH),{k:pix?TH.k:4,hero:{}});spr(heroSprite(big,save.skin,'up'),hx,hy-(lastWon&&!end?50:30),u*1.3);
   // what happened
   const li=Math.max(0,LANGS.indexOf(save.lang)),up=s=>s.toLocaleUpperCase(save.lang),kick=end?up(t('endless')):up(t('level'))+' '+LV.n+' · '+up(lvName(LV.n));

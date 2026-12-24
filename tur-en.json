@@ -1,0 +1,30 @@
+{
+ "tr": {
+  "en | Français": [
+   "11-ayar-se",
+   "11-ayar-max"
+  ]
+ },
+ "cut": {
+  "en | genis 6: Endless": [
+   "01-acilis-se",
+   "01-acilis-max"
+  ],
+  "pt | genis 6: Endless": [
+   "01-acilis-se",
+   "01-acilis-max"
+  ]
+ },
+ "miss": {},
+ "err": {},
+ "adim": [
+  "ok ilk en se",
+  "ok ekranlar en se",
+  "ok sonuc en se",
+  "ok ilk en max",
+  "ok ekranlar en max",
+  "ok sonuc en max",
+  "ok ilk pt se",
+  "ok ilk pt max"
+ ]
+}

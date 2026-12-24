@@ -1,0 +1,24 @@
+{
+ "tr": {
+  "ar | Français": [
+   "11-ayar-se",
+   "11-ayar-max"
+  ]
+ },
+ "cut": {
+  "ar | genis 6: اللانهائي": [
+   "01-acilis-se",
+   "01-acilis-max"
+  ]
+ },
+ "miss": {},
+ "err": {},
+ "adim": [
+  "ok ilk ar se",
+  "ok ekranlar ar se",
+  "ok sonuc ar se",
+  "ok ilk ar max",
+  "ok ekranlar ar max",
+  "ok sonuc ar max"
+ ]
+}

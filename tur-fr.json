@@ -1,0 +1,19 @@
+{
+ "tr": {},
+ "cut": {
+  "fr | genis 6: Infini": [
+   "01-acilis-se",
+   "01-acilis-max"
+  ]
+ },
+ "miss": {},
+ "err": {},
+ "adim": [
+  "ok ilk fr se",
+  "ok ekranlar fr se",
+  "ok sonuc fr se",
+  "ok ilk fr max",
+  "ok ekranlar fr max",
+  "ok sonuc fr max"
+ ]
+}

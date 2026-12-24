@@ -1,0 +1,13 @@
+dil fr ['fr', 'fr']
+ok ilk fr se
+ok ekranlar fr se
+ok sonuc fr se
+dil fr ['fr', 'fr']
+ok ilk fr max
+ok ekranlar fr max
+ok sonuc fr max
+== err 0
+== tr 0
+== cut 1
+   fr | genis 6: Infini ['01-acilis-se', '01-acilis-max']
+== miss 0

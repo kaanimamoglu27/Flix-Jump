@@ -1,0 +1,26 @@
+{
+ "tr": {
+  "es | Si pasas un punto de control, al caer sigues desde ahí. Una vez por partida un anuncio opcional te deja continuar, y al final del nivel duplica tu premio. El pack Sin anuncios quita los anuncios entre partidas.": [
+   "02-nasil-max"
+  ],
+  "es | Pago único, sin suscripción. Las plumas Flix son raras. También se ganan al superar niveles y jefes.": [
+   "13-magaza-pack-max"
+  ]
+ },
+ "cut": {
+  "es | genis 6: Infinito": [
+   "01-acilis-se",
+   "01-acilis-max"
+  ]
+ },
+ "miss": {},
+ "err": {},
+ "adim": [
+  "ok ilk es se",
+  "ok ekranlar es se",
+  "ok sonuc es se",
+  "ok ilk es max",
+  "ok ekranlar es max",
+  "ok sonuc es max"
+ ]
+}

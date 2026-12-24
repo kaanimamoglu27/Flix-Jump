@@ -1,0 +1,13 @@
+dil de ['de', 'de']
+ok ilk de se
+ok ekranlar de se
+ok sonuc de se
+dil de ['de', 'de']
+ok ilk de max
+ok ekranlar de max
+ok sonuc de max
+== err 0
+== tr 0
+== cut 1
+   de | genis 6: Endlos ['01-acilis-se', '01-acilis-max']
+== miss 0

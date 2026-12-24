@@ -1,6 +1,11 @@
 # Flix Jump
 
-Flix oyuncaklarının dikey zıplama oyunu. 20 bölüm (her 5 bölümde bir patron), sonsuz mod, 9 görsel tema, karakter ve kötü karakter kostümleri, 4 dil (TR, EN, ES, ZH).
+Flix oyuncaklarının dikey zıplama oyunu. 20 bölüm (her 5 bölümde bir patron), sonsuz mod, 9 görsel tema, karakter ve kötü karakter kostümleri, 7 dil (TR, EN, ES, ZH, FR, DE, AR).
+
+## 1.4 (2026-11-18)
+- **Diller:** Fransızca, Almanca ve Arapça eklendi (7 dil). İlk açılışta telefonun dili gelir, oyunda olmayan dilde İngilizce açılır. Yeni çeviriler `src/levels_x.tsv` (yol, fr, de, ar); `src/build.py` bunları `STR` dizilerine ekler. Arapça sağdan sola.
+- **Nasıl oynanır** 3 kart daha: her 5 bölümde patron, güçler (kanat, kalkan, süper Flix yağmuru), kontrol noktası ve reklamlar. Ekran kaydırılabilir.
+- **Reklam:** geçiş reklamı en fazla 2 dakikada bir (önceden 60 saniye), diğer FLIX oyunlarıyla aynı aralık.
 
 ## 1.4.0 (2026-12-24)
 - **Meydan okuma kartı:** sonuç ekranında ikinci derecede "Arkadaşına meydan oku" düğmesi (4 dilde). Kart (`src/card.js`, 1080x1350) biten turun kendi verisiyle, oyuncunun seçtiği tema ve kostümle çizilir: Sonsuz modda skor (rekorsa "YENİ REKOR!"), biten bölümde tepedeki bayrak, düşülen bölümde kulenin gerçekten çıkılan yüzdesi (%30 altında düğme çıkmaz). Paylaşım köprüsü `app/www/flix-share.js`: uygulamada telefonun paylaşım penceresi, web'de tarayıcınınki ya da indirme. Paylaşana ödül yok; paylaşım açıkken reklam ve puan penceresi çıkmaz.

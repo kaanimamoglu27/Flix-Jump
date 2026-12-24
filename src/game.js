@@ -12,12 +12,12 @@ const SAVE_KEY='flixJump1';
 let save={coins:0,tuy:0,best:0,bestEndless:0,skins:['kraliyet'],skin:'kraliyet',themes:['water'],theme:'water',muted:false,music:true,ctl:'tilt',enSkins:['none'],enSkin:'none',lang:null,how:false,noads:false,done:0,open:1,runs:0,tx:[]};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
-if(!save.lang){const l=(navigator.language||'tr').slice(0,2).toLowerCase();save.lang=LANGS.includes(l)?l:'en';}
+if(!save.lang||!LANGS.includes(save.lang)){const l=(navigator.language||'tr').slice(0,2).toLowerCase();save.lang=LANGS.includes(l)?l:'en';} // first start: the phone's language
 // ---------- i18n
 function t(k,vars){let v=STR[k];v=v?v[LANGS.indexOf(save.lang)]||v[1]:k;if(vars)for(const q in vars)v=v.replace('{'+q+'}',vars[q]);return v;}
 const lvName=n=>STR.L[n-1][LANGS.indexOf(save.lang)];
 const skinName=id=>STR.skin[id][LANGS.indexOf(save.lang)],themeName=id=>STR.theme[id][LANGS.indexOf(save.lang)];
-function applyLang(){document.documentElement.lang=save.lang;try{localStorage.setItem('flixLegalLang',save.lang==='tr'?'tr':'en');}catch(e){}window.dispatchEvent(new Event('flixlang'));$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#h1t').textContent=t(ctlEff()==='tilt'?'h1':'h1d');refreshMenu();}
+function applyLang(){document.documentElement.lang=save.lang;document.documentElement.classList.toggle('rtl',save.lang==='ar');try{localStorage.setItem('flixLegalLang',save.lang==='tr'?'tr':'en');}catch(e){}window.dispatchEvent(new Event('flixlang'));$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#h1t').textContent=t(ctlEff()==='tilt'?'h1':'h1d');refreshMenu();}
 // ---------- canvas / theme
 const cv=$('#cv'),cx=cv.getContext('2d');
 let TH=null,k=2,LV=LEVELS[0];

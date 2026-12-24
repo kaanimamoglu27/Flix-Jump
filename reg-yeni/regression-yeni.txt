@@ -1,0 +1,412 @@
+Traceback (most recent call last):
+  File "/home/runner/work/Flix-Jump/Flix-Jump/tests/regression.py", line 1092, in <module>
+    try: t(b)
+         ~^^^
+  File "/home/runner/work/Flix-Jump/Flix-Jump/tests/regression.py", line 245, in t_sleepclose
+    sv = json.loads(f.read_text()); sv['lastTs'] = NOW - 72 * H
+                    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 788, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/feedback/states/elif_s1.json'
+Traceback (most recent call last):
+  File "/home/runner/work/Flix-Jump/Flix-Jump/tests/regression.py", line 1092, in <module>
+    try: t(b)
+         ~^^^
+  File "/home/runner/work/Flix-Jump/Flix-Jump/tests/regression.py", line 257, in t_careclose
+    sv = json.loads((STATES / 'zeynep_d1.json').read_text()); sv['lastTs'] = NOW - 72 * H
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 788, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/feedback/states/zeynep_d1.json'
+Traceback (most recent call last):
+  File "/home/runner/work/Flix-Jump/Flix-Jump/tests/regression.py", line 1092, in <module>
+    try: t(b)
+         ~^^^
+  File "/home/runner/work/Flix-Jump/Flix-Jump/tests/regression.py", line 273, in t_bowl
+    sv = json.loads((STATES / 'bowl_closed.json').read_text()); sv['lastTs'] = NOW - 8 * H
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 788, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/feedback/states/bowl_closed.json'
+== suffix
+PASS ek(Boncuk,a) = Boncuk'a (want Boncuk'a)
+PASS ek(Boncuk,ı) = Boncuk'u (want Boncuk'u)
+PASS ek(Nemo,a) = Nemo'ya (want Nemo'ya)
+PASS ek(Nemo,ı) = Nemo'yu (want Nemo'yu)
+PASS ek(Nemo,ın) = Nemo'nun (want Nemo'nun)
+PASS ek(Pamuk,ın) = Pamuk'un (want Pamuk'un)
+PASS ek(Zeytin,ı) = Zeytin'i (want Zeytin'i)
+PASS ek(Şeker,a) = Şeker'e (want Şeker'e)
+PASS ek(Fındık,da) = Fındık'ta (want Fındık'ta)
+PASS ek(Kedi,da) = Kedi'de (want Kedi'de)
+PASS ek(Tosbik,dan) = Tosbik'ten (want Tosbik'ten)
+PASS ek(Gülücük,ın) = Gülücük'ün (want Gülücük'ün)
+PASS ek(Kar,la) = Kar'la (want Kar'la)
+PASS ek(Nemo,la) = Nemo'yla (want Nemo'yla)
+PASS ek(Pıtırcık,ı) = Pıtırcık'ı (want Pıtırcık'ı)
+PASS ek(Minnoş,a) = Minnoş'a (want Minnoş'a)
+PASS ek(Karabaş,ın) = Karabaş'ın (want Karabaş'ın)
+PASS ek(Tüy,ı) = Tüy'ü (want Tüy'ü)
+PASS ek(Ponçik,a) = Ponçik'e (want Ponçik'e)
+PASS ek(Mısır,da) = Mısır'da (want Mısır'da)
+PASS ek(İPEK,ı) = İPEK'i (want İPEK'i)
+PASS ek(Bıdık,ın) = Bıdık'ın (want Bıdık'ın)
+PASS ek(Gece,ın) = Gece'nin (want Gece'nin)
+PASS ek(Hu Hu,a) = Hu Hu'ya (want Hu Hu'ya)
+PASS suffix: no console errors []
+PASS en: "Boncuk'u ara" -> 'Find Boncuk'
+PASS en: "Nemo'yu ara" -> 'Find Nemo'
+PASS en: "Pamuk'un kabı zaten dolu" -> "Pamuk's bowl is already full"
+PASS en: "Nemo'nun kabı zaten dolu" -> "Nemo's bowl is already full"
+PASS en: "Fındık'ı yıkıyor..." -> 'Washing Fındık...'
+PASS en: "Boncuk'a ilacını veriyor..." -> 'Giving Boncuk medicine...'
+PASS en: "Afiyet olsun! Şimdi Boncuk'a iki kez dokun: ilki seçer, ikincisi sever." -> 'Enjoy! Now tap Boncuk twice: the first tap selects, the second cuddles.'
+PASS en: 'İşte Boncuk! Yeni evine hoş geldin. Enerjisi bitmez, oyuna doyamaz.' -> "Here's Boncuk! Welcome to your new home. Endless energy, can't get enough of playing."
+PASS en: 'Tekrar hoş geldin! Sen yokken 3 gün 2 sa geçti.' -> 'Welcome back! 3 d 2 h passed while you were away.'
+PASS en: "Fındık acıkmış, önce Besle'ye bas." -> 'Fındık is hungry. Tap Feed first.'
+PASS en: "İyi haber: komşumuz Nemo'yu eve getirdi!" -> 'Good news: our neighbour brought Nemo home!'
+PASS suffix-en: no console errors []
+== night
+PASS night 10h (new player): nobody wandered off [{'n': 'Boncuk', 'st': 'idle', 'h': 51, 'hp': 73, 'neg': 0}]
+PASS night 10h (new player): pets still reasonably happy [{'n': 'Boncuk', 'st': 'idle', 'h': 51, 'hp': 73, 'neg': 0}]
+PASS night 10h (new player): welcome shows real time: ['Tekrar hoş geldin! Sen yokken 10 sa 0 dk geçti. Herkes iyi görünüyor.']
+PASS night 10h (new player): no runaway message
+PASS night-new player: no console errors []
+PASS night 10h (veteran): nobody wandered off [{'n': 'Boncuk', 'st': 'idle', 'h': 51, 'hp': 73, 'neg': 0}, {'n': 'Fındık', 'st': 'idle', 'h': 53, 'hp': 85, 'neg': 0}]
+PASS night 10h (veteran): pets still reasonably happy [{'n': 'Boncuk', 'st': 'idle', 'h': 51, 'hp': 73, 'neg': 0}, {'n': 'Fındık', 'st': 'idle', 'h': 53, 'hp': 85, 'neg': 0}]
+PASS night 10h (veteran): welcome shows real time: ['Tekrar hoş geldin! Sen yokken 10 sa 0 dk geçti. Herkes iyi görünüyor.']
+PASS night 10h (veteran): no runaway message
+PASS night-veteran: no console errors []
+PASS away 23:00-05:30: pet sleeps through the night (sleep)
+PASS away 23:00-05:30: sleeping slows hunger (hunger 79)
+PASS night-sleep: no console errors []
+== days
+PASS 3 days, never warned: nobody wanders off [{'n': 'Boncuk', 'st': 'sleep', 'neg': 0, 'lim': 2160, 'ws': False}, {'n': 'Fındık', 'st': 'walk', 'neg': 0, 'lim': 2160, 'ws': False}]
+PASS 3 days: welcome shows "3 gün": ['Tekrar hoş geldin! Sen yokken 3 gün 0 sa geçti.']
+PASS 3 days: no "Herkes iyi görünüyor"
+PASS 3 days: a kind "what to do first" line is shown ['Tekrar hoş geldin! Sen yokken 3 gün 0 sa geçti.', "Boncuk acıkmış, önce Besle'ye bas.", 'Fındık ilgini bekliyor.', 'Yeni bir gün! Günün görevleri hazır. Tamamlarsan a']
+PASS 3 days: neglect held below the limit after return
+PASS 3 days: warning marked as seen once shown
+PASS 3 days: no "Yeni bir gün" celebration with bad news
+PASS days-unwarned: no console errors []
+PASS warned + 60 h: at most one pet out wandering ['idle', 'idle']
+PASS warned + 60 h: nobody wandered (allowed)
+PASS days-warned: no console errors []
+PASS 6 days: welcome shows "6 gün" ['Tekrar hoş geldin! Sen yokken 6 gün 0 sa geçti.']
+PASS 6 days: pet out wandering came home by itself
+   lines: ['Tekrar hoş geldin! Sen yokken 6 gün 0 sa geçti.', "Boncuk kirlenmiş, önce Yıka'ya bas.", 'Fındık ilgini bekliyor.', "İyi haber: komşumuz Boncuk'u eve getirdi!", 'Sen yokken mama kaplarını 10 kez doldurdum.', 'Yeni bir gün! Günün görevleri hazır. Tamamlarsan altın ve te', 'Barınağa nadir bir Husky geldi! Yarın gitmiş olabilir, bir g', 'Fındık ilgi görmeyince mutsuz oldu! Onu iki kez sev ya da bi']
+PASS 6 days: komşumuz ... eve getirdi message
+PASS days-long: no console errors []
+PASS grace period (level 3): nobody wanders off after 4 days
+PASS days-grace: no console errors []
+PASS only pet never wanders off (4 days, warned)
+PASS days-only: no console errors []
+== days
+PASS once a day, 12 h away: nobody sick or out wandering [{'n': 'Fındık', 'h': 48, 'hp': 85, 'c': 70, 'sick': False, 'st': 'sleep'}, {'n': 'Fıstık', 'h': 25, 'hp': 85, 'c': 74, 'sick': False, 'st': 'sleep'}, {'n': 'Nemo', 'h': 62, 'hp': 92, 'c': 67, 'sick': False, 'st': 'sleep'}, {'n': 'Maviş', 'h': 48, 'hp': 88, 'c': 80, 'sick': False, 'st': 'sleep'}, {'n': 'Tosba', 'h': 67, 'hp': 93, 'c': 80, 'sick': False, 'st': 'sleep'}]
+PASS once a day, 12 h away: no need below the away floor (25) [{'n': 'Fındık', 'h': 48, 'hp': 85, 'c': 70, 'sick': False, 'st': 'sleep'}, {'n': 'Fıstık', 'h': 25, 'hp': 85, 'c': 74, 'sick': False, 'st': 'sleep'}, {'n': 'Nemo', 'h': 62, 'hp': 92, 'c': 67, 'sick': False, 'st': 'sleep'}, {'n': 'Maviş', 'h': 48, 'hp': 88, 'c': 80, 'sick': False, 'st': 'sleep'}, {'n': 'Tosba', 'h': 67, 'hp': 93, 'c': 80, 'sick': False, 'st': 'sleep'}]
+PASS once a day, 12 h away: the line after the greeting says what to do first ['Tekrar hoş geldin! Sen yokken 12 sa 1 dk geçti.', "Fıstık acıkmış, önce Besle'ye bas.", 'Yeni bir gün! Günün görevleri hazır. Tamamlarsan altın ve te']
+PASS days-once-12: no console errors []
+PASS once a day, 20 h away: nobody sick or out wandering [{'n': 'Fındık', 'h': 57, 'hp': 72, 'c': 48, 'sick': False, 'st': 'idle'}, {'n': 'Fıstık', 'h': 70, 'hp': 88, 'c': 56, 'sick': False, 'st': 'idle'}, {'n': 'Nemo', 'h': 83, 'hp': 87, 'c': 43, 'sick': False, 'st': 'idle'}, {'n': 'Maviş', 'h': 57, 'hp': 78, 'c': 67, 'sick': False, 'st': 'idle'}, {'n': 'Tosba', 'h': 42, 'hp': 85, 'c': 67, 'sick': False, 'st': 'idle'}]
+PASS once a day, 20 h away: no need below the away floor (25) [{'n': 'Fındık', 'h': 57, 'hp': 72, 'c': 48, 'sick': False, 'st': 'idle'}, {'n': 'Fıstık', 'h': 70, 'hp': 88, 'c': 56, 'sick': False, 'st': 'idle'}, {'n': 'Nemo', 'h': 83, 'hp': 87, 'c': 43, 'sick': False, 'st': 'idle'}, {'n': 'Maviş', 'h': 57, 'hp': 78, 'c': 67, 'sick': False, 'st': 'idle'}, {'n': 'Tosba', 'h': 42, 'hp': 85, 'c': 67, 'sick': False, 'st': 'idle'}]
+PASS once a day, 20 h away: Flix fed pets from the stock (bowls, feeders) [{'n': 'Fındık', 'h': 57, 'hp': 72, 'c': 48, 'sick': False, 'st': 'idle'}, {'n': 'Fıstık', 'h': 70, 'hp': 88, 'c': 56, 'sick': False, 'st': 'idle'}, {'n': 'Nemo', 'h': 83, 'hp': 87, 'c': 43, 'sick': False, 'st': 'idle'}, {'n': 'Maviş', 'h': 57, 'hp': 78, 'c': 67, 'sick': False, 'st': 'idle'}, {'n': 'Tosba', 'h': 42, 'hp': 85, 'c': 67, 'sick': False, 'st': 'idle'}]
+PASS days-once-20: no console errors []
+PASS once a day, 72 h away: nobody sick or out wandering [{'n': 'Fındık', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'sleep'}, {'n': 'Fıstık', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'idle'}, {'n': 'Nemo', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'idle'}, {'n': 'Maviş', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'idle'}, {'n': 'Tosba', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'idle'}]
+PASS once a day, 72 h away: no need below the away floor (25) [{'n': 'Fındık', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'sleep'}, {'n': 'Fıstık', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'idle'}, {'n': 'Nemo', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'idle'}, {'n': 'Maviş', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'idle'}, {'n': 'Tosba', 'h': 25, 'hp': 25, 'c': 25, 'sick': False, 'st': 'idle'}]
+PASS once a day, 72 h away: the line after the greeting says what to do first ['Tekrar hoş geldin! Sen yokken 3 gün 0 sa geçti.', "Fındık acıkmış, önce Besle'ye bas.", 'Fıstık, Nemo, Maviş, Tosba ilgini bekliyor.']
+PASS days-once-72: no console errors []
+== sleepclose
+FAIL sleepclose crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/elif_s1.json'
+== careclose
+FAIL careclose crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/zeynep_d1.json'
+== bowl
+FAIL bowl crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/bowl_closed.json'
+== search
+PASS search 375x667: opens on a real touch and stays open
+PASS search: no rewarded ad in the lost-pet flow
+PASS search: 4 tries (BAL.SEARCH_TRIES) got 4
+PASS search: a wrong spot uses one try
+PASS search: Vazgeç closes it
+PASS search: reopening keeps the hiding spot and tries (no reroll)
+PASS search: hiding spot survives closing the app
+PASS search: found pet comes home
+PASS search: done
+PASS search-375x667: no console errors []
+PASS search 393x852: opens on a real touch and stays open
+PASS search-393x852: no console errors []
+PASS search 375x812: opens on a real touch and stays open
+PASS search-375x812: no console errors []
+PASS search: no ad offer when tries run out
+PASS search: 30 min wait after a round
+PASS search: closes by itself after the last try
+PASS search-fail: no console errors []
+PASS pet options: opens on touch and stays open
+PASS opts-touch: no console errors []
+== kick
+PASS Flix Topu: honest timing scores (13)
+PASS Flix Topu: mashing scores less than timing (mash 0, honest 13)
+PASS games list shows "Günlük mini oyun altını: 145/150"
+PASS daily budget: a 20-kick round pays only the 5 coins left (5)
+PASS result shows the budget is used up
+PASS kick: no console errors []
+== petspam
+PASS pet spam: 600 taps in one burst count 1 cuddle(s)
+PASS pet spam: coins from the burst 0
+PASS pet spam: cuddles past the hourly limit do not count for tasks
+PASS petspam: no console errors []
+== native
+PASS native: no test panel, even after 7 taps on the version
+PASS native: no console errors []
+PASS web demo: test panel shown
+PASS web-panel: no console errors []
+== migration
+PASS migration: 'gone' pets are home again ['idle', 'lost']
+PASS migration: save v4
+PASS migration: Flix says he brought the pet home
+PASS migration: no console errors []
+PASS save with missing fields boots
+PASS missing-fields: no console errors []
+PASS corrupt save: restored from the backup
+PASS corrupt save: the damaged copy is kept
+PASS corrupt save: player is told
+PASS corrupt-bak: no console errors []
+PASS corrupt save without backup: kept, new game
+PASS corrupt save without backup: player is told
+PASS corrupt-new: no console errors []
+== gate
+PASS gem store opens directly (no gate before purchases)
+PASS gate: no console errors []
+PASS external links open directly (no gate)
+PASS legal: "genel kitleye yöneliktir" wording
+PASS legal: no parental-check claim (there is no gate)
+PASS gate-links: no console errors []
+== misc
+PASS season gift: once per season
+PASS season gift: clock +1 year gives one gift
+PASS season gift: clock back gives nothing more
+PASS season: no console errors []
+PASS clock back 6 h: no time passed (hunger 80)
+PASS clock forward again after turning it back: no free hours
+PASS clock: no console errors []
+PASS tutorial: first-pet line matches the trait nazli: ['İşte Pamuk! Yeni evine hoş geldin. Biraz nazlı ama sevgiye bayılır.']
+PASS tutorial: a cat is recommended the yarn ball
+PASS tutorial: the first toy is a free gift even with 0 coins
+PASS tutorial: the shop opens on "Eşyalar" with the recommended toy pulsing
+PASS shop: "Dostlar" tab has a badge when the shelter has news
+PASS tutorial: no console errors []
+PASS shelter: refresh is off when the house is full
+PASS exotic: no "Yaygın" badge
+PASS exotic: no console errors []
+PASS reset: two taps do not reset
+PASS reset: 3 s hold resets (old save kept as paty_save_v1_reset)
+PASS reset: no console errors []
+PASS rename works
+PASS rehome: needs a second confirmation
+PASS rehome: pet found a new home
+PASS rehome: no console errors []
+PASS level 1 with no pet: shelter button works
+PASS level 1 with no pet: free first-pet adoption
+PASS empty-house: no console errors []
+== notif
+   plan: [('Dec 24', 14, 'Fındık biraz acıktı'), ('Dec 24', 15, 'Boncuk biraz acıktı')]
+PASS reminders: none in quiet hours 21:00-08:00
+PASS reminders: at most 2 a day {'Thu Dec 24 2026': 2}
+PASS reminders: no guilt wording
+PASS reminders: no wandering forecast (nothing to warn)
+PASS notif: no console errors []
+== notif-native
+PASS notif: reminders scheduled while the game is open (after start) [{'k': 'x'}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699992}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699997}]
+PASS notif: while open, none sooner than 20 minutes
+PASS notif: start does not cancel the reminders
+PASS notif: going to the background schedules at once (quick) [{'k': 's', 'n': 2, 'quick': True, 'min': 2699997}]
+PASS notif: coming back renews them instead of cancelling [{'k': 'x'}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699997}]
+PASS notif: permission turned off in the phone settings -> Settings switch shows off
+PASS notif-native: no console errors []
+== balance
+PASS xp curve: xpNeed follows BAL.XP_* [48, 62, 79, 97, 116]
+PASS xp curve: every level needs more XP than the one before
+PASS xp curve: total XP to level 30 = 13509
+PASS every level from 2 to 30 unlocks something (no gaps at 24/26/27/29)
+PASS spa: bought, pet clean, shine started
+PASS spa: next visit waits (button disabled)
+PASS wallpaper: bought and applied
+PASS wallpaper: switching to an owned one is free
+PASS gem wallpaper: first tap only asks "Emin misin?"
+PASS gem wallpaper: second tap buys it
+PASS neighbour gift: 2 new album stickers for 2 x 60 coins
+PASS neighbour gift: no third gift today
+PASS sinks are in the save: {'w': {'salon': 's4', 'cati': 'c0'}, 'ws': ['s1', 's4'], 'spa': 29527.37167833312, 'gd': {'d': 20, 'n': 2}}
+PASS sinks survive a restart
+PASS balance-sinks: no console errors []
+PASS garden opened at once with 20 gems
+PASS attic with gems is not offered before level 12
+PASS balance-rooms: no console errors []
+PASS offline: 8 h away with one happy cat gives at most 4 coins (got 0)
+PASS balance-passive: no console errors []
+== interstitial
+PASS interstitial: at most 4 a day (6 rounds 4 min apart -> 4)
+PASS interstitial: the daily counter is saved with the local date {'d': '2026-12-24', 'n': 4}
+PASS interstitial: a new local day allows them again
+PASS interstitial: no console errors []
+== coins
+PASS shop: 4 tabs ['care', 'items', 'friends', 'buy']
+PASS coins: "Satın alımlar" tab: free coins then purchases ['Ücretsiz altın', 'Satın alımlar']
+PASS shop: the last tab is remembered
+PASS coins: shop lists "Altın paketleri" under Satın alımlar
+PASS coins: purchase store opens directly (no parental gate before purchases, owner decision)
+PASS coins: coin packs first when opened from "Altın paketleri" ['paty_coins_500', 'paty_coins_1200', 'paty_coins_3000', 'paty_gems_50', 'paty_gems_120', 'paty_gems_300', 'paty_noads']
+PASS coins: gem packs and No Ads still in the store
+PASS coins: web demo shows "Demo", no hard-coded price
+PASS coins: store says no random rewards are sold
+PASS coins: demo grant +500 (coins 600)
+PASS coins: grant saved at once
+PASS coins: store balance updated
+PASS coins: demo grant +3000
+PASS coins: purchased coins survive a restart (3600)
+PASS coins-demo: no console errors []
+PASS coins: prices come from the store, "…" until loaded ['paty_coins_500=₺49,99', 'paty_coins_1200=₺99,99', 'paty_coins_3000=₺199,99', 'paty_gems_50=…']
+PASS coins: Ask to Buy -> "onay bekliyor", nothing granted yet
+PASS coins: approval later grants the pack once
+PASS coins: the same transaction is never granted twice (S.txs)
+PASS coins: a closed payment sheet grants nothing
+PASS coins: restore brings back No Ads only, never coin packs
+PASS coins: transaction ids are in the save (no re-grant after restart)
+PASS coins-native: no console errors []
+PASS bridge: coin packs registered as consumables ['paty_coins_500:consumable', 'paty_coins_1200:consumable', 'paty_coins_3000:consumable', 'paty_gems_50:consumable', 'paty_gems_120:consumable', 'paty_gems_300:consumable', 'paty_noads:non consumable']
+PASS bridge: coins delivered and saved before the transaction is finished ['grant:R1:0', 'saved:3000', 'verify:R1', 'finish:R1']
+PASS bridge: a replayed transaction (next launch) is not granted twice
+PASS bridge: Ask to Buy answers pending, nothing granted
+PASS bridge: a virtual.* transaction unlocks nothing (realOwned)
+PASS bridge: restore returns only non-consumables, never coin packs ['paty_noads']
+PASS coins-bridge: no console errors []
+PASS shelter: refresh button is free {'t': 'Barınağı yenile · Ücretsiz', 'd': False}
+PASS shelter: arrival odds still shown
+PASS shelter: free refresh rolls new pets and costs nothing
+PASS shelter: next free refresh waits {'t': 'Ücretsiz yenileme: 4 sa 0 dk', 'd': True}
+PASS shelter: no second refresh before the timer
+PASS shelter: refresh time is in the save
+PASS shelter: refresh time restored after a restart (29528.884043333044 / 29528.884043333044)
+PASS shelter: timer survives a restart (still waiting 1 min before)
+PASS shelter: free again after BAL.SHELTER_FREE_EVERY
+PASS coins-shelter: no console errors []
+PASS neighbour gift: got the announced sticker "Sokak kedisi" ['cat:Sokak kedisi']
+PASS neighbour gift: got the announced sticker "Tekir" ['cat:Tekir']
+PASS coins-gift: no console errors []
+PASS loot-box scan: no coin/gem purchase reaches Math.random (13 spending lines) []
+== furni
+PASS furni: shop has a "Mobilya" section
+PASS furni: furniture listed with previews
+PASS furni: attic furniture hidden until the attic is open
+PASS furni: sofa (80) and TV (180) bought
+PASS furni: owned furniture shows "Evde"
+PASS furni: furniture survives a restart ['sofa', 'tv']
+PASS furni-buy: no console errors []
+PASS furni: TV hidden at level 5 (locked), sofa open
+PASS shop: each section shows only its next unlock on one line (['Sonraki: Sv 6 · Oyuncak fare', 'Sonraki: Sv 7 · Televizyon', 'Sonraki: Sv 8 · Kitaplık', 'Sonraki: Sv 7 · Şeker pembe', 'Sonraki: Sv 12 · Çatı katı'])
+PASS shop: every section says what it is for
+PASS shop: no greyed "Sv N" lock cards
+PASS furni-gate: no console errors []
+PASS furni: unhappy cat runs to hide behind the sofa {'s': 'hide', 'f': 'sofa', 'sp': 'hide', 'mc': 'b', 'mb': None, 'x': 40, 'y': 95, 'h': 29.198098290625158, 'e': 88.66611159999835, 'a': None}
+PASS furni: cat is hiding (state hide)
+PASS furni: status line says it hid behind the sofa: 'Boncuk mutsuz, koltuğun arkasına saklandı · Fındık uyuyor'
+PASS furni: panel hint tells what to do
+PASS furni: a pet behind the sofa can be tapped (selected)
+PASS furni: one cuddle only softens it
+PASS furni: second cuddle -> made up, happier {'s': 'fur', 'f': None, 'sp': None, 'mc': None, 'mb': None, 'x': 60, 'y': 109, 'h': 65.18182692812523, 'e': 88.65188439999694, 'a': 'hug'}
+PASS furni: "barıştınız" toast
+PASS furni: no new sulk right after making up
+PASS furni: energetic dog does not sulk at happiness 50
+PASS furni-hide: no console errors []
+PASS furni: sofa nap gives energy 1.3x faster (20.8 vs 20.6)
+PASS furni: status "koltukta uyuyor"
+PASS furni-nap: no console errors []
+PASS furni: tapping the TV turns it on
+PASS furni: pets watch TV (2 watching)
+PASS furni: status "televizyon izliyor"
+PASS furni: tapping again turns it off
+PASS furni-tv: no console errors []
+PASS mood: hungry dog waits at its bowl ['mood', 'h', 'bowl', 55, 116]
+PASS mood: bowl status text
+PASS mood: hedgehog curls, turtle withdraws, fish hides: 'Fındık mamasının başında bekliyor · Nemo mutsuz, bitkilerin arasına saklandı · Diken mutsuz, top gibi kıvrıldı · Tosbik mutsuz, kabuğuna çekildi'
+PASS mood: feeding ends the hungry mood (eat)
+PASS mood: a treat makes up with the fish
+PASS furni-moods: no console errors []
+PASS furni-catchup-3: no console errors []
+PASS furni-catchup-3: no console errors []
+PASS furni: catch-up numbers identical with furniture or plain decor [['idle', 820, 492, 907, '', 90, 104], ['idle', 844, 570, 875, '', 90, 104]] / [['idle', 820, 492, 907, 'sofa', 21, 109], ['idle', 844, 570, 875, 'dogbed', 113, 100]]
+PASS furni: nobody wandered off
+PASS furni: no missing translations (en) []
+PASS furni-i18n-en: no console errors []
+PASS furni: no missing translations (ar) []
+PASS furni-i18n-ar: no console errors []
+PASS furni: no missing translations (fr) []
+PASS furni-i18n-fr: no console errors []
+PASS furni: no missing translations (de) []
+PASS furni-i18n-de: no console errors []
+PASS furni: no missing translations (es) []
+PASS furni-i18n-es: no console errors []
+== minigames
+PASS pet games locked at level 2 with their levels shown ([True, True, True])
+PASS games menu shows which pet will play
+PASS "Değiştir" picks the other pet
+PASS level 3 opens Mama Yağmuru only
+PASS unlock table: L3/L7/L15 list the new games next to the old unlocks [['Dost spası', 'Balık', 'Akvaryum kalesi', 'Saksı çiçeği', 'Duvar kâğıdı: Nane yeşili', 'Mama Yağmuru'], ['Tavşan', 'Televizyon', 'Duvar kâğıdı: Şeker pembe', 'Saklambaç'], ['Kuş aynası', 'Yıldız lambaları', 'Duvar kâğıdı: Uzay', 'Numara Zamanı']]
+PASS three new achievements
+PASS mg-locks: no console errors []
+PASS treat: a slow (300 ms) honest player scores (30)
+PASS treat: coins paid (21) within the round cap, counted in the shared daily budget
+PASS treat: record saved ({'treat': 30, 'hide': 0, 'trick': 0})
+PASS treat: the pet that played gained bond
+PASS treat: mashing scores less than honest play (mash 12, honest best 30)
+PASS treat: budget 145/150 -> only 5 coins, and the hint says so
+PASS mg-treat: no console errors []
+PASS hide: a slow (300 ms) honest player scores (15)
+PASS hide: coins paid (15) within the round cap, counted in the shared daily budget
+PASS hide: record saved ({'treat': 0, 'hide': 15, 'trick': 0})
+PASS hide: the pet that played gained bond
+PASS hide: mashing scores less than honest play (mash 2, honest best 15)
+PASS hide: budget 145/150 -> only 5 coins, and the hint says so
+PASS mg-hide: no console errors []
+PASS trick: a slow (300 ms) honest player scores (21)
+PASS trick: coins paid (13) within the round cap, counted in the shared daily budget
+PASS trick: record saved ({'treat': 0, 'hide': 0, 'trick': 21})
+PASS trick: the pet that played gained bond
+PASS trick: mashing scores less than honest play (mash 8, honest best 21)
+PASS trick: budget 145/150 -> only 5 coins, and the hint says so
+PASS mg-trick: no console errors []
+PASS bond from mini-games only for 3 rounds a day per pet [2, 4, 6, 6, 6]
+PASS a tired pet cannot play (button disabled, reason shown)
+PASS mg-bond: no console errors []
+PASS interstitial: none when the game was opened but not played
+PASS interstitial: one after a played pet game
+PASS mg-ads: no console errors []
+PASS tutorial: pet games cannot be opened and no interstitial is shown
+PASS mg-tut: no console errors []
+PASS i18n tr: no untranslated text in the pet games []
+PASS mg-i18n-tr: no console errors []
+PASS i18n en: no untranslated text in the pet games []
+PASS mg-i18n-en: no console errors []
+PASS i18n ar: no untranslated text in the pet games []
+PASS mg-i18n-ar: no console errors []
+PASS i18n fr: no untranslated text in the pet games []
+PASS mg-i18n-fr: no console errors []
+PASS i18n de: no untranslated text in the pet games []
+PASS mg-i18n-de: no console errors []
+PASS i18n es: no untranslated text in the pet games []
+PASS mg-i18n-es: no console errors []
+
+339 passed, 3 failed
+  FAIL sleepclose crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/elif_s1.json'
+  FAIL careclose crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/zeynep_d1.json'
+  FAIL bowl crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/bowl_closed.json'

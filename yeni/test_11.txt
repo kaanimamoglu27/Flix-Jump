@@ -17,7 +17,77 @@ PASS fast double taps do not run through the questions (2)
 PASS a broken test save does not crash
 PASS mash: no console errors []
 PASS tr se: test and result fit []
-FAIL t_langs crashed: 'NoneType' object is not subscriptable
+PASS tr se: pet card fits []
+PASS tr se: nothing untranslated []
+PASS tr se: no console errors []
+PASS tr mid: test and result fit []
+PASS tr mid: pet card fits []
+PASS tr mid: nothing untranslated []
+PASS tr mid: no console errors []
+PASS tr big: test and result fit []
+PASS tr big: pet card fits []
+PASS tr big: nothing untranslated []
+PASS tr big: no console errors []
+PASS en se: test and result fit []
+PASS en se: pet card fits []
+PASS en se: nothing untranslated []
+PASS en se: no console errors []
+PASS en mid: test and result fit []
+PASS en mid: pet card fits []
+PASS en mid: nothing untranslated []
+PASS en mid: no console errors []
+PASS en big: test and result fit []
+PASS en big: pet card fits []
+PASS en big: nothing untranslated []
+PASS en big: no console errors []
+PASS ar se: test and result fit []
+PASS ar se: pet card fits []
+PASS ar se: nothing untranslated []
+PASS ar se: no console errors []
+PASS ar mid: test and result fit []
+PASS ar mid: pet card fits []
+PASS ar mid: nothing untranslated []
+PASS ar mid: no console errors []
+PASS ar big: test and result fit []
+PASS ar big: pet card fits []
+PASS ar big: nothing untranslated []
+PASS ar big: no console errors []
+PASS fr se: test and result fit []
+PASS fr se: pet card fits []
+PASS fr se: nothing untranslated []
+PASS fr se: no console errors []
+PASS fr mid: test and result fit []
+PASS fr mid: pet card fits []
+PASS fr mid: nothing untranslated []
+PASS fr mid: no console errors []
+PASS fr big: test and result fit []
+PASS fr big: pet card fits []
+PASS fr big: nothing untranslated []
+PASS fr big: no console errors []
+PASS de se: test and result fit []
+PASS de se: pet card fits []
+PASS de se: nothing untranslated []
+PASS de se: no console errors []
+PASS de mid: test and result fit []
+PASS de mid: pet card fits []
+PASS de mid: nothing untranslated []
+PASS de mid: no console errors []
+PASS de big: test and result fit []
+PASS de big: pet card fits []
+PASS de big: nothing untranslated []
+PASS de big: no console errors []
+PASS es se: test and result fit []
+PASS es se: pet card fits []
+PASS es se: nothing untranslated []
+PASS es se: no console errors []
+PASS es mid: test and result fit []
+PASS es mid: pet card fits []
+PASS es mid: nothing untranslated []
+PASS es mid: no console errors []
+PASS es big: test and result fit []
+PASS es big: pet card fits []
+PASS es big: nothing untranslated []
+PASS es big: no console errors []
 PASS tr: too few gems opens the packs, nothing is charged
 PASS tr: says how many gems are missing
 PASS tr: bonus follows the real store price ['+%15', 'Yeter', '+%45', 'Yeter', '+%15', '+%45']
@@ -44,7 +114,7 @@ PASS es: bonus follows the real store price ['+15%', 'Alcanza', '+45%', 'Alcanza
 PASS es: purchase screen fits
 PASS no store price yet: no bonus claim
 PASS ok: one picture and the link go to the share sheet: Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https://www.flixgamestudios.com/indir/paty/
-PASS ok: message only when it failed (False)
+FAIL ok: message only when it failed (Barınakta nadir: Pug!)
 PASS ok: the button works again
 PASS cancel: one picture and the link go to the share sheet: Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https://www.flixgamestudios.com/indir/paty/
 PASS cancel: message only when it failed (False)
@@ -61,5 +131,5 @@ PASS Flix asks once: ['Aklıma takıldı: sen bir dost olsaydın hangisi olurdun
 PASS and never again
 PASS invite: no console errors []
 
-62 checks, 1 failed
-t_langs crashed: 'NoneType' object is not subscriptable
+132 checks, 1 failed
+ok: message only when it failed (Barınakta nadir: Pug!)

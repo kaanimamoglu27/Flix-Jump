@@ -16,21 +16,23 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q fonts-noto-core >/dev/null; pip install -q playwright pillow
       - run: python3 src/build.py; mkdir -p out; set +e; python3 tests/test_11.py out > out/test_11.txt 2>&1; tail -40 out/test_11.txt; python3 ci-ek/ekran.py out/barinak > out/ekran.txt 2>&1; true
-      - uses: actions/upload-artifact@v4
-        with: {name: yeni, path: out}
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash ci-ek/save.sh yeni "out"
   eski-testler:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        surum: [yeni, eski]
+        surum: [yeni]
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q playwright
       - run: python3 src/build.py; if [ "${{ matrix.surum }}" = eski ]; then cp eski/index.html index.html; fi; mkdir -p out; set +e; python3 tests/regression.py > out/regression-${{ matrix.surum }}.txt 2>&1; tail -30 out/regression-${{ matrix.surum }}.txt; true
-      - uses: actions/upload-artifact@v4
-        with: {name: "reg-${{ matrix.surum }}", path: out}
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash ci-ek/save.sh reg-${{ matrix.surum }} "out"
   ios:
     runs-on: xcode-27
     timeout-minutes: 60
@@ -55,9 +57,9 @@ jobs:
           xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "App"' > "$OUT/console.log" 2>&1 & LP=$!
           xcrun simctl launch "$UDID" com.flixtoys.paty > "$OUT/launch.txt" 2>&1; for i in 1 2 3; do sleep 15; xcrun simctl io "$UDID" screenshot "$HOME/sim-$i.png" >> "$OUT/shot.txt" 2>&1; done; cp "$HOME"/sim-* "$OUT/"
           xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running.txt"; kill $LP; grep -v CFBundle "$OUT/console.log" | grep -E '⚡️|TEST|UIActivityViewController|Filesystem|InAppReview|rror' | head -200 > "$OUT/console_filtered.txt"; rm "$OUT/console.log"; true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: ios, path: "${{ runner.temp }}/out"}
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash ci-ek/save.sh ios "$RUNNER_TEMP/out"
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -83,16 +85,6 @@ jobs:
           disable-animations: true
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash ci-ek/android_share.sh com.flixtoys.paty out
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: android, path: out}
-  sonuc:
-    needs: [yeni, eski-testler, ios, android]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: {path: s}
-      - run: |
-          cd s; git init -q; git checkout -q -b paty-1.1-sonuc; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "Paty 1.1 test ${{ github.run_id }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" paty-1.1-sonuc
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash ci-ek/save.sh android "out"

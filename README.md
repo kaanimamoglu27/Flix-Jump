@@ -153,6 +153,19 @@ Yükleme 15-25 dakika sürer. Build, 10-30 dakika sonra TestFlight'ta görünür
 - Metinler Android'de "Google Play" der (satın alma notu, bildirim izni yolu).
 - Eksikler: Google Payments satıcı hesabı (olmadan uygulama içi ürünler açılamaz), AdMob'da Android "Paty" uygulaması ve reklam birimleri, mağaza girişi ve Uygulama içeriği beyanları.
 
+## 1.1 (Aralık 2026)
+Amaç: indirme ve satış. Oyuncunun başkasına göstereceği bir şey, daha net satın alma, doğru dilde ilk açılış.
+- **"Hangi dost sensin?" testi:** 6 soru, 10 sonuç (Oyunlar menüsünün başında; Flix 2. seviyeden sonra bir kez önerir). İlk bitirişte 30 altın. Paylaşmaya ödül yok (App Store 3.2.2).
+- **Kartlar:** test sonucu ve her dost için 1080x1350 kart (`drawCard`, `testCard`, `petCard`). "Arkadaşına gönder" telefonun kendi paylaşım penceresini açar (`native-bridge.js` → `share`). Bağlantı: `https://www.flixgamestudios.com/indir/paty/` (yayından önce bu sayfa açık olmalı). Kartta başka mağazanın adı geçmez (App Store 2.3.10).
+- **İlk açılış dili:** kayıt yokken telefonun dili kullanılır; listede Türkçe varsa ya da dil desteklenmiyorsa Türkçe.
+- **Satın alma:** elmas yetmezse eksik miktar yazar ve paketler açılır. "+%" etiketleri mağazadan gelen gerçek fiyattan hesaplanır, fiyat gelmediyse görünmez.
+- **Yorum:** yalnız mağazanın kendi penceresi; 3 ayrı günden sonra, en çok 3 kez, 120 gün arayla. Ayarlar'da "Paty'yi mağazada puanla". Ödül ve ön soru yok.
+- **iOS:** `NSPhotoLibraryAddUsageDescription` (6 dil), gizlilik bildiriminde FileTimestamp C617.1.
+- **Test:** `python3 tests/test_11.py`, `python3 tests/regression.py`.
+
+Sürüm notu (TR): Hangi dost sensin? 6 soruluk testi çöz, sana özel kartı arkadaşına gönder. Her dostunun da kendi kartı var. Satın alma ekranı daha açık. Oyun ilk açılışta telefonunun dilinde başlar.
+Release notes (EN): Which pet are you? Take the 6 question test and send your card to a friend. Every pet has its own card too. The purchase screen is clearer. The game now starts in your phone's language.
+
 ## Bildirimler (1.0.1 düzeltmesi)
 Hatırlatmalar eskiden yalnızca oyun arka plana geçerken kuruluyordu; iOS/Android web görünümünü o anda durdurduğu için kurulum çoğu zaman sisteme ulaşmıyordu, oyun her açılışta da hepsini siliyordu. Artık oyun açıkken 2 dakikada bir ve her dönüşte yenileniyor (açıkken en erken 20 dakika sonrasına, `BAL.NOTIF_OPEN_LEAD`), arka plana geçerken hemen tek çağrıyla kuruluyor. Telefon ayarlarından izin kapatılırsa oyundaki düğme de Kapalı olur. Test: `tests/regression.py notif-native`.
 

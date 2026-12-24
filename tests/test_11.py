@@ -74,7 +74,7 @@ def t_langs(b):
             if dn != 'mid': g.page.screenshot(path=str(OUT / ('sonuc-%s-%s.png' % (l, dn))))
             if dn == 'big':
                 (OUT / ('kart-%s.png' % l)).write_bytes(base64.b64decode(g.ev("()=>document.querySelector('.tscard').src").split(',')[1]))
-            g.tap('#mTest [data-close]'); g.w(100); g.tap('#mGames [data-close]'); g.w(150); g.tap('#panel [data-x=opts]'); g.w(600)
+            g.tap('#mTest [data-close]'); g.w(100); g.ev("()=>document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))"); g.w(150); g.tap('#panel [data-x=opts]'); g.w(600)
             g.tap('[data-po=card]'); g.w(250); bad = g.ev(FIT, '#mTest'); ok(not bad and g.ev("()=>document.querySelectorAll('#mTest [data-ts]').length") == 1, '%s %s: pet card fits %s' % (l, dn, bad[:4]))
             if dn == 'big': (OUT / ('dost-%s.png' % l)).write_bytes(base64.b64decode(g.ev("()=>document.querySelector('.tscard').src").split(',')[1]))
             miss = g.ev("()=>[...__paty.MISS]"); ok(l == 'tr' or not miss, '%s %s: nothing untranslated %s' % (l, dn, miss[:4])); g.close('%s %s' % (l, dn))
@@ -120,6 +120,6 @@ if __name__ == '__main__':
         b = p.chromium.launch(channel='chrome')
         for t in [t_lang, t_flow, t_mash, t_langs, t_iap, t_share, t_review, t_invite]:
             try: t(b)
-            except Exception as e: ok(False, '%s crashed: %s' % (t.__name__, str(e)[:400]))
+            except Exception as e: import traceback; ok(False, '%s crashed: %s' % (t.__name__, traceback.format_exc()[-500:]))
         b.close()
     bad = [m for c, m in R.RESULTS if not c]; print('\n%d checks, %d failed' % (len(R.RESULTS), len(bad)), *bad, sep='\n'); sys.exit(1 if bad else 0)

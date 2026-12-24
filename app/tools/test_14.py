@@ -59,12 +59,12 @@ class Game:
 FIT = """()=>{const bad=[],B=e=>e.getBoundingClientRect(),card=document.querySelector('#over .card'),c=B(card),sh=document.getElementById('shareB');if(c.top<0||c.bottom>innerHeight||c.left<0||c.right>innerWidth)bad.push('card outside the screen '+Math.round(c.top)+'..'+Math.round(c.bottom));
   card.querySelectorAll('button').forEach(b=>{if(b.offsetParent&&(b.scrollWidth>b.clientWidth+2||b.scrollHeight>b.clientHeight+3))bad.push('cut: '+b.textContent);});if(sh.hidden)bad.push('no share button');
   const t=['adB','mainB','againB','oMenuB'].map(i=>document.getElementById(i)).filter(e=>e.offsetParent).map(e=>B(e).top);if(Math.min(...t)-B(sh).bottom<60)bad.push('share near an ad button '+(Math.min(...t)-B(sh).bottom));return bad;}"""
-LANGS = ['tr', 'en', 'es', 'zh']
+LANGS = ['tr', 'en', 'es', 'zh', 'fr', 'de', 'ar']
 BASE_SAVE = {'how': True, 'ctl': 'drag', 'muted': True, 'music': False, 'done': 8, 'open': 9, 'tuy': 40, 'coins': 900, 'runs': 5, 'skins': ['kraliyet', 'ninja', 'dj', 'noel', 'kral'], 'themes': ['water', 'cel', 'nes', 'dark', 'onebit', 'clay']}
-WORD = {'tr': 'Arkadaşına meydan oku', 'en': 'Challenge a friend', 'es': 'Reta a un amigo', 'zh': '向好友发起挑战'}
+WORD = {'tr': 'Arkadaşına meydan oku', 'en': 'Challenge a friend', 'es': 'Reta a un amigo', 'zh': '向好友发起挑战', 'fr': 'Défie un ami', 'de': 'Freunde herausfordern', 'ar': 'تحدَّ صديقًا'}
 def t_first(b):
-    for loc, want in (('tr-TR', 'tr'), ('en-US', 'en'), ('es-MX', 'es'), ('zh-CN', 'zh'), ('de-DE', 'en'), ('ar-SA', 'en')):
-        g = Game(b, 'se' if want in ('tr', 'es') else 'max', locale=loc); ok(g.ev("()=>save.lang") == want, 'first start on a %s phone is in %s' % (loc, want)); g.shot('acilis-' + loc)
+    for loc, want in (('tr-TR', 'tr'), ('en-US', 'en'), ('es-MX', 'es'), ('zh-CN', 'zh'), ('de-DE', 'de'), ('ar-SA', 'ar'), ('pt-BR', 'en')):
+        g = Game(b, 'se' if want in ('tr', 'es', 'de') else 'max', locale=loc); ok(g.ev("()=>save.lang") == want, 'first start on a %s phone is in %s' % (loc, want)); g.shot('acilis-' + loc)
         g.tap('#playB'); g.w(500); ok(g.ev("()=>!document.getElementById('how').hidden"), loc + ': PLAY shows how to play first'); g.shot('nasil-' + loc); g.tap('#howOk'); g.w(900); ok(g.ev("()=>state") == 'play', loc + ': then the first level'); g.shot('oyun-' + loc); g.close('first ' + loc)
 def t_card(b):
     runs = [('se', 'tr', 'endless', 'water', 'kraliyet', "alt>4200"), ('big', 'en', 'level', 'cel', 'dj', "alt>LV.alt*.55"), ('max', 'es', 'endless', 'nes', 'ninja', "alt>3000"), ('mid', 'zh', 'level', 'dark', 'kral', "alt>LV.alt*.4")]

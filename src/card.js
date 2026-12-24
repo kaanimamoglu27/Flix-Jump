@@ -25,7 +25,7 @@ function drawCard(){
   const big=Object.assign(Object.create(TH),{k:pix?TH.k:4,hero:{}});spr(heroSprite(big,save.skin,'up'),hx,hy-(lastWon&&!end?50:30),u*1.3);
   // what happened
   const li=Math.max(0,LANGS.indexOf(save.lang)),up=s=>s.toLocaleUpperCase(save.lang),kick=end?up(t('endless')):up(t('level'))+' '+LV.n+' · '+up(lvName(LV.n));
-  x.save();x.translate(56,64);x.rotate(-.025);const ks=fit(kick,ui,46,800,'800'),kw=x.measureText(kick).width+56;x.fillStyle=red;box(0,0,kw,84,20);x.fill();x.lineWidth=8;x.strokeStyle=edge;x.stroke();x.fillStyle=paper;x.textAlign='left';x.fillText(kick,28,42+ks*.34);x.restore();
+  x.save();x.translate(56,64);x.rotate(-.025);const ks=fit(kick,ui,46,lastWon&&!end?590:800,'800'),kw=x.measureText(kick).width+56;x.fillStyle=red;box(0,0,kw,84,20);x.fill();x.lineWidth=8;x.strokeStyle=edge;x.stroke();x.fillStyle=paper;x.textAlign='left';x.fillText(kick,28,42+ks*.34);x.restore();
   const sc=score();let y=372;
   if(end){put(String(sc),52,y,250,560,col);put(up(t('score')),58,y+92,80,480,'#fff');if(sc>0&&sc>=save.bestEndless)put(t('newBest'),58,y+178,64,480,mono?paper:'#ff8a5a');}
   else if(lastWon){put(t('cardTop'),52,y-16,170,600,col);put(up(t('score'))+' '+sc,58,y+78,76,480,'#fff');}

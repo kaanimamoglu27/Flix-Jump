@@ -325,7 +325,7 @@ function overButtons(){
     mb.hidden=true;ad.hidden=revived||mode==='menu';ad.textContent=t('revive');ad.onclick=()=>Ads.rewarded().then(ok=>{if(ok)revive();});
   }
 }
-function gameOver(){state='over';Sfx.over();settle(false);$('#overT').textContent=t(PL.fell?'fell':'hit');$('#overSub').textContent=mode==='endless'?t('endless'):t('level')+' '+LV.n+' · '+lvName(LV.n);openOver();}
+function gameOver(){state='over';Sfx.over();settle(false);$('#overT').textContent=t(PL.fell?'fell':'hit');$('#overSub').textContent=mode==='endless'?t('endless'):t('level')+' '+LV.n+' · '+lvName(LV.n);openOver();Ads.review(true);}
 function winLevel(){if(state!=='play')return;ckLv=0;state='win';winT=0;fireHeld=false;Sfx.best();vib(40);for(let i=0;i<40;i++)part({x:rand(0,GW),y:camY+rand(0,GH*.6),vx:rand(-2,2),vy:rand(-1,3),g:.08,life:rand(50,90),size:rand(4,7),color:[TH.C.blue,TH.C.green,TH.C.yellow,TH.C.red][i%4],sq:true,drag:.99});}
 let oldSky=null,skyFade=0;
 function carryOn(nx){ // next level without a cut: same run keeps going up, the sky fades over
@@ -340,9 +340,9 @@ function carryOn(nx){ // next level without a cut: same run keeps going up, the 
 }
 function finishWin(){const nx=LV.n+1,n0=LV.n;settle(true);
   if(nx<=20){const cost=levelCost(nx);if(save.open<nx&&save.tuy>=cost){save.tuy-=cost;save.open=nx;persist();}
-    if(save.open>=nx){popup(PL.x,PL.y-70,t('done'),'#ffc20e',24);note('+'+lastGain.c+' '+t('coinsWon')+' · +'+lastGain.t+' '+t('tuy'));return carryOn(nx);}}
+    if(save.open>=nx){popup(PL.x,PL.y-70,t('done'),'#ffc20e',24);Ads.review(false);note('+'+lastGain.c+' '+t('coinsWon')+' · +'+lastGain.t+' '+t('tuy'));return carryOn(nx);}}
   const all=n0===20;
-  irisDo(PL,()=>{state='over';$('#overT').textContent=t(all?'allDone':'done');$('#overSub').textContent=all?t('allDoneSub'):t('level')+' '+LV.n+' · '+lvName(LV.n);if(all){Sfx.best();sparkle(PL.x,PL.y,30,[TH.C.yellow,TH.C.white,TH.C.pink]);}openOver();});}
+  irisDo(PL,()=>{state='over';$('#overT').textContent=t(all?'allDone':'done');$('#overSub').textContent=all?t('allDoneSub'):t('level')+' '+LV.n+' · '+lvName(LV.n);if(all){Sfx.best();sparkle(PL.x,PL.y,30,[TH.C.yellow,TH.C.white,TH.C.pink]);}openOver();Ads.review(true);});}
 function revive(){revived=true;const p=plats.filter(q=>q.type!=='glass'&&!q.broken&&q.y>camY+GH*.3&&q.y<camY+GH*.9)[0];
   PL.dead=false;PL.rot=0;PL.x=p?p.x+p.w/2:GW/2;PL.y=(p?p.y:camY+GH*.6)-80;PL.vy=JUMP;PL.wing=70;PL.shield=1;PL.inv=90;camY=Math.min(camY,PL.y-GH*.5);lavaY=Math.max(lavaY,camY+GH+260);
   save.coins-=lastGain.c;save.tuy-=lastGain.t;save.runs--;persist();runSettled=false;if(boss&&!boss.dead)Sfx.song('boss');state='play';show(null);$('#hud').hidden=false;}
@@ -491,6 +491,8 @@ const Ads={
   rewarded(){if(leaving)return Promise.resolve(false);leaving=true;return new Promise(r0=>{const res=v=>{leaving=false;r0(v);};
     if(window.FlixAds){FlixAds.showRewarded(6000).then(r=>{Ads.lastR=Date.now();if(r==='unavailable')Ads.house(res);else res(r==='rewarded');});return;}
     Ads.house(res);});},
+  // rating prompt (app only, flix-review.js): every finished run counts, won or lost; asked on the result screen, before the ad gets its turn
+  review(ask){const V=window.FlixReview;if(!V)return;V.roundFinished();if(ask)V.maybeAsk(()=>state==='over'&&!$('#over').hidden);},
   maybeInterstitial(){if(save.noads||!window.FlixAds)return Promise.resolve();const now=Date.now();if(save.runs%2!==0||now-Ads.lastI<60000||now-Ads.lastR<60000)return Promise.resolve();
     return Promise.resolve(FlixAds.showInterstitial()).then(ok=>{if(ok)Ads.lastI=Date.now();},()=>{});},
 };

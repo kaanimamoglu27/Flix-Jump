@@ -2,7 +2,7 @@
    Zıplama fiziği, platform üretimi, kamera Nova Hop'tan uyarlandı; ses ve müzik Flix'indir (flix-ses.js, audio.js)
    (github.com/nikhilrana2715/Doodle-Jump-website-Game, ISC License, © 2025-2026 Nikhil Rana). */
 'use strict';
-const VERSION='1.3.7';
+const VERSION='1.4.0';
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const rand=(a,b)=>a+Math.random()*(b-a),chance=p=>Math.random()<p,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const GRAV=0.42,JUMP=-11.6,SPRING_V=-19.5,MAX_FALL=15,GW=390;
@@ -311,7 +311,7 @@ function settleQuit(){if(!runSettled&&(mode==='level'||mode==='endless')&&PL&&(s
 // The player is still tapping when the result comes up: for 1 s the taps fall on nothing. An ad between runs shows only after
 // the player leaves the result with a button, never by itself.
 let overAt=0,leaving=false;
-function openOver(){overButtons();$('#hud').hidden=true;show('#over');Sfx.level(0);overAt=performance.now();leaving=false;const o=$('#over');o.classList.add('wait');clearTimeout(openOver.t);openOver.t=setTimeout(()=>o.classList.remove('wait'),1000);}
+function openOver(){overButtons();shareB();$('#hud').hidden=true;show('#over');Sfx.level(0);overAt=performance.now();leaving=false;const o=$('#over');o.classList.add('wait');clearTimeout(openOver.t);openOver.t=setTimeout(()=>o.classList.remove('wait'),1000);}
 $('#over').addEventListener('click',e=>{if(performance.now()-overAt<995||leaving){e.stopPropagation();e.preventDefault();}},true);
 function leaveOver(fn){if(leaving)return;leaving=true;Ads.maybeInterstitial().then(()=>{leaving=false;fn();});}
 function overButtons(){
@@ -492,18 +492,18 @@ const Ads={
     if(window.FlixAds){FlixAds.showRewarded(6000).then(r=>{Ads.lastR=Date.now();if(r==='unavailable')Ads.house(res);else res(r==='rewarded');});return;}
     Ads.house(res);});},
   // rating prompt (app only, flix-review.js): every finished run counts, won or lost; asked on the result screen, before the ad gets its turn
-  review(ask){const V=window.FlixReview;if(!V)return;V.roundFinished();if(ask)V.maybeAsk(()=>state==='over'&&!$('#over').hidden);},
+  review(ask){const V=window.FlixReview;if(!V)return;V.roundFinished();if(ask)V.maybeAsk(()=>state==='over'&&!leaving&&!$('#over').hidden);},
   maybeInterstitial(){if(save.noads||!window.FlixAds)return Promise.resolve();const now=Date.now();if(save.runs%2!==0||now-Ads.lastI<60000||now-Ads.lastR<60000)return Promise.resolve();
     return Promise.resolve(FlixAds.showInterstitial()).then(ok=>{if(ok)Ads.lastI=Date.now();},()=>{});},
 };
 // ---------- shop
 let shopTab='skin';
-function openShop(){wallet();show('#shop');renderShop();}
+function openShop(){wallet();show('#shop');shopT0=Date.now();if(!storeReady())setTimeout(()=>{if(!$('#shop').hidden)renderShop();},8100);renderShop();}
 $$('.tabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.tab;$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));renderShop();});
 const PACKS=[
   {id:'jump_tuy_100',ic:'tuy',n:1,name:'p_t100',iap:'19,99 ₺',give:{tuy:100}},
   {id:'jump_tuy_300',ic:'tuy',n:2,name:'p_t300',iap:'49,99 ₺',give:{tuy:300}},
-  {id:'jump_tuy_800',ic:'tuy',n:3,name:'p_t800',iap:'99,99 ₺',give:{tuy:800},best:1},
+  {id:'jump_tuy_800',ic:'tuy',n:3,name:'p_t800',iap:'99,99 ₺',give:{tuy:800}},
   {id:'jump_tuy_2000',ic:'tuy',n:5,name:'p_t2000',iap:'199,99 ₺',give:{tuy:2000}},
   {id:'jump_coin_5000',ic:'coin',n:3,name:'p_c5000',iap:'29,99 ₺',give:{coins:5000}},
   {id:'jump_themes_all',ic:'all',name:'p_all',iap:'349,99 ₺',give:{themes:'all'}},
@@ -527,7 +527,12 @@ function grantIAP(id,sel){const g=grantFor(id,sel!==false);if(!g)return false;g(
 // Called by native-bridge.js once per App Store transaction (tx) before it is finished; tx null = non-consumable already owned (restore / reinstall)
 window.__flixGrant=(id,tx)=>{if(tx&&save.tx.includes(tx))return true;if(!grantFor(id,false))return false;if(tx){save.tx.push(tx);if(save.tx.length>80)save.tx.shift();}grantIAP(id,!!tx);return true;};
 // App Store price in the player's own currency; in the app "…" until the store has loaded (never a hard-coded TL price), the TL label only in the web demo
-function iapPrice(id,fallback){const p=window.FlixNative&&FlixNative.price&&FlixNative.price(id);return p||(window.FlixNative?'…':fallback);}
+function iapPrice(id,fallback){const p=window.FlixNative&&FlixNative.price&&FlixNative.price(id);return p||(window.FlixNative?'':fallback);}
+const iapAmount=(id,fallback)=>window.FlixNative?(FlixNative.amount&&FlixNative.amount(id))||0:parseFloat(fallback.replace(',','.'));
+const storeReady=()=>PACKS.some(p=>iapPrice(p.id,p.iap));
+// '%20 fazla': that many more feathers for the same money than the smallest pack, worked out from the prices shown right now
+function moreFor(p){const b=PACKS[0],a0=iapAmount(b.id,b.iap),a=iapAmount(p.id,p.iap);if(!p.give.tuy||p===b||!a0||!a)return '';const n=Math.round(p.give.tuy/a/(b.give.tuy/a0)*100-100);return n>=5?t('moreFor',{n}):'';}
+let shopT0=0;
 window.addEventListener('flixprices',()=>{if(!$('#shop').hidden)renderShop();});
 function buyIAP(id,label,price){
   // native-bridge.js answers true / 'pending' / 'cancelled' / 'unavailable' / 'busy' / false. Bought: the goods come through __flixGrant.
@@ -572,7 +577,7 @@ function renderShop(){
       else if(own){bt=document.createElement('button');bt.textContent=t('use');bt.className='b-use';bt.onclick=()=>{save.skin=id;persist();renderShop();};}
       else{bt=priceBtn('b-buy',s.price,s.cur);bt.disabled=!!locked;bt.onclick=()=>spend(s.cur,s.price,skinName(id),()=>{save.skins.push(id);save.skin=id;});}
       d.appendChild(bt);
-      if(!own&&s.iap&&!locked){const b2=document.createElement('button');b2.className='b-iap';b2.textContent=iapPrice(s.iapId,s.iap);b2.onclick=()=>buyIAP(s.iapId,skinName(id),iapPrice(s.iapId,s.iap));d.appendChild(b2);}
+      if(!own&&s.iap&&!locked&&iapPrice(s.iapId,s.iap)){const b2=document.createElement('button');b2.className='b-iap';b2.textContent=iapPrice(s.iapId,s.iap);b2.onclick=()=>buyIAP(s.iapId,skinName(id),iapPrice(s.iapId,s.iap));d.appendChild(b2);}
       g.appendChild(d);const c=d.querySelector('canvas.pv');setTimeout(()=>previewInto(c,save.theme,id),0);}
     if(shopTab==='vil'){
       const hd=document.createElement('div');hd.className='world';hd.style.gridColumn='1/-1';hd.innerHTML=t('enTitle')+'<small>'+t('enNote')+'</small>';g.appendChild(hd);
@@ -595,13 +600,13 @@ function renderShop(){
       else if(own){bt=document.createElement('button');bt.textContent=t('use');bt.className='b-use';bt.onclick=()=>{save.theme=id;persist();setTheme(id);renderShop();};}
       else{bt=priceBtn('b-buy',th.price,'tuy');bt.onclick=()=>spend('tuy',th.price,themeName(id),()=>{save.themes.push(id);save.theme=id;setTheme(id);});}
       d.appendChild(bt);
-      if(!own&&th.iap){const pid='jump_theme_'+id;const b2=document.createElement('button');b2.className='b-iap';b2.textContent=iapPrice(pid,th.iap);b2.onclick=()=>buyIAP(pid,themeName(id),iapPrice(pid,th.iap));d.appendChild(b2);}
+      const pid='jump_theme_'+id;if(!own&&th.iap&&iapPrice(pid,th.iap)){const b2=document.createElement('button');b2.className='b-iap';b2.textContent=iapPrice(pid,th.iap);b2.onclick=()=>buyIAP(pid,themeName(id),iapPrice(pid,th.iap));d.appendChild(b2);}
       g.appendChild(d);q.push([d.querySelector('canvas.pv'),id]);}
     const next=()=>{const it=q.shift();if(!it||$('#shop').hidden||shopTab!=='theme')return;previewInto(it[0],it[1],save.skin);setTimeout(next,10);};setTimeout(next,30);
   }else{
     for(const p of PACKS){const d=document.createElement('div');d.className='it pk';
-      const own=(p.give.noads&&save.noads)||(p.give.themes&&save.themes.length>=9);
-      d.innerHTML=`<canvas class="pi" width="96" height="96"></canvas><div class="pt"><div class="nm">${t(p.name)}${p.best?`<span class="badge">${t('bestSeller')}</span>`:''}</div></div>`;
+      const own=(p.give.noads&&save.noads)||(p.give.themes&&save.themes.length>=9);if(!own&&!iapPrice(p.id,p.iap))continue;const more=moreFor(p);
+      d.innerHTML=`<canvas class="pi" width="96" height="96"></canvas><div class="pt"><div class="nm">${t(p.name)}${more?`<span class="badge">${more}</span>`:''}</div></div>`;
       const bt=document.createElement('button');bt.className=own?'b-on':'b-iap';bt.textContent=own?t('bought'):iapPrice(p.id,p.iap);bt.disabled=own;bt.onclick=()=>buyIAP(p.id,t(p.name),iapPrice(p.id,p.iap));
       d.appendChild(bt);g.appendChild(d);
       const pc=d.querySelector('.pi'),x=pc.getContext('2d');
@@ -609,7 +614,7 @@ function renderShop(){
       else if(p.ic==='coin'){for(let i=0;i<4;i++)sprInto(pc,TH.spr.coin,2,34+i%2*26,62-i*10);}
       else if(p.ic==='all'){['clay','cel','dark'].forEach((id,i)=>{x.save();x.translate(18+i*22,14+i*6);x.rotate(-.12+i*.12);x.fillStyle=['#ff8a5a','#46208a','#120c22'][i];x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.roundRect(0,0,36,52,6);x.fill();x.stroke();x.restore();});sprInto(pc,heroSprite(TH,save.skin,'up'),.7,60,60);}
       else{sprInto(pc,TH.spr.bat,.8,48,50);x.strokeStyle='#e22511';x.lineWidth=8;x.lineCap='round';x.beginPath();x.arc(48,48,36,0,TAU);x.moveTo(23,23);x.lineTo(73,73);x.stroke();}}
-    const n=document.createElement('div');n.className='tag';n.style.cssText='text-align:center;padding:4px 10px';n.textContent=t('tuyNote');g.appendChild(n);
+    const n=document.createElement('div');n.className='tag';n.style.cssText='text-align:center;padding:4px 10px';n.textContent=storeReady()?t('oneTime')+' '+t('tuyNote'):t(Date.now()-shopT0<8000?'storeLoad':'storeOff');if(!storeReady())n.style.cssText+=';font-size:15px;padding:26px 14px';g.appendChild(n);
     const rb=document.createElement('button');rb.className='big ghost';rb.id='restoreB';rb.style.cssText='grid-column:1/-1;width:100%;margin-top:4px';rb.textContent=t('restore');rb.onclick=restorePurchases;g.appendChild(rb);
   }
   drawIcons();

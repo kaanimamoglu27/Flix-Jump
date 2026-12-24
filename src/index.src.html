@@ -146,6 +146,8 @@ h2{margin:0;font-family:var(--disp);font-weight:400;font-size:30px;color:var(--y
 .solid h2,.card h2{color:var(--red)}
 .card .big.ghost,.solid .big.ghost{color:var(--navy);border-color:var(--navy)}
 #overSub{color:#6a7697!important}
+#shareB{align-self:center;display:flex;align-items:center;gap:7px;background:#fffdf6;border:2.5px solid var(--navy);border-radius:999px;color:var(--navy);font-size:14px;font-weight:800;padding:7px 15px 7px 11px;margin:0 0 2px;max-width:100%}#shareB svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--red);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}#shareB:active{transform:translateY(2px)}#shareB:disabled{opacity:.6}
+@media (max-height:600px){#over .card{padding:13px 14px;gap:7px}#over .big{padding:9px 12px;font-size:18px}#over .big.ghost{font-size:15px}#over .stat{font-size:15.5px;padding:0 4px}#over h2{font-size:26px}}
 .tabs{gap:4px;border-bottom:3px solid var(--navy);padding:0 2px;box-sizing:border-box}
 .tabs button{background:none;color:var(--navy);border-radius:10px 10px 0 0;font-size:13px;padding:8px 2px}
 .tabs button.on{background:var(--navy);color:#fff}
@@ -247,6 +249,7 @@ h2{margin:0;font-family:var(--disp);font-weight:400;font-size:30px;color:var(--y
 
   <div class="scr dim" id="over" hidden>
     <div class="card"><h2 id="overT"></h2><div id="overSub" style="font-size:13px;color:#b9c6f2;margin-top:-6px"></div>
+      <button id="shareB" hidden><svg viewBox="0 0 24 24"><path d="M4 12v7a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-7M12 15V3.500M7.500 7.500 12 3l4.500 4.500"/></svg><span></span></button>
       <div class="stat"><span data-t="score"></span><b id="oScore">0</b></div>
       <div class="stat"><span data-t="best"></span><b id="oBest">0</b></div>
       <div class="stat"><span data-t="coinsWon"></span><b><canvas class="ic ic-coin" width="44" height="44"></canvas><span id="oCoin">0</span></b></div>
@@ -296,6 +299,7 @@ h2{margin:0;font-family:var(--disp);font-weight:400;font-size:30px;color:var(--y
   <div id="intro"><div class="a" id="introA"></div><div class="b" id="introB"></div></div>
   <div id="iris" hidden></div>
 </div>
+/*SHARE*/
 <script>/*LOGO*/</script>
 <script>/*AUDIO*/</script>
 <script>/*LEGAL*/</script>
@@ -303,4 +307,5 @@ h2{margin:0;font-family:var(--disp);font-weight:400;font-size:30px;color:var(--y
 <script>/*LEVELS*/</script>
 <script>/*THEME*/</script>
 <script>/*GAME*/</script>
+<script>/*CARD*/</script>
 </body></html>

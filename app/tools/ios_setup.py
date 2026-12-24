@@ -10,6 +10,7 @@
 - online: optional env ONLINE_SERVER_URL (wss://.../ws) is written into the app's copy of online-config.js
 - optional env BUILD_NUMBER / APP_VERSION set the build number and version shown in the App Store"""
 import json, os, plistlib, subprocess, pathlib, re, shutil
+import ios_langs
 app = pathlib.Path(__file__).resolve().parent.parent
 ios = app / 'ios' / 'App'
 pl_path = ios / 'App' / 'Info.plist'
@@ -41,8 +42,9 @@ pl['GADApplicationIdentifier'] = app_id or TEST_APP_ID
 pl['NSUserTrackingUsageDescription'] = 'Reklamları sana daha uygun göstermek için kullanılır. Hayır dersen oyun aynı şekilde çalışır.'
 pl['SKAdNetworkItems'] = [{'SKAdNetworkIdentifier': i} for i in ['cstr6suwn9.skadnetwork', '4fzdc2evr5.skadnetwork', '2fnua5tdw4.skadnetwork', 'ydx93a7ass.skadnetwork', 'p78axxw29g.skadnetwork', 'v72qych5uu.skadnetwork', 'ludvb6z3bs.skadnetwork', 'cp8zw746q7.skadnetwork', '3sh42y64q3.skadnetwork', 'c6k4g5qg8m.skadnetwork', 's39g8k73mm.skadnetwork', '3qy4746246.skadnetwork', 'hs6bdukanm.skadnetwork', 'mlmmfzh3r3.skadnetwork', 'v4nxqhlyqp.skadnetwork', 'wzmmz9fp6w.skadnetwork', 'su67r6k2v3.skadnetwork', 'yclnxrl5pm.skadnetwork', '7ug5zh24hu.skadnetwork', 'gta9lk7p23.skadnetwork', 'vutu7akeur.skadnetwork', 'y5ghdn5j9k.skadnetwork', 'v9wttpbfk9.skadnetwork', 'n38lu8286q.skadnetwork', '47vhws6wlr.skadnetwork', 'kbd757ywx3.skadnetwork', '9t245vhmpl.skadnetwork', 'a2p9lx4jpn.skadnetwork', '22mmun2rn5.skadnetwork', '4468km3ulz.skadnetwork', '2u9pt9hc89.skadnetwork', '8s468mfl3y.skadnetwork', 'ppxm28t8ap.skadnetwork', 'uw77j35x4d.skadnetwork', 'pwa73g5rt2.skadnetwork', '578prtvx9j.skadnetwork', '4dzt52r2t5.skadnetwork', 'tl55sbb4fm.skadnetwork', 'e5fvkxwrpn.skadnetwork', '8c4e2ghe7u.skadnetwork', '3rd42ekr43.skadnetwork', '3qcr597p9d.skadnetwork']]
 # Languages the game ships with: without this the App Store lists the app as English only (Xcode's default region)
-pl['CFBundleDevelopmentRegion'] = 'tr'
-pl['CFBundleLocalizations'] = ['tr', 'en', 'es', 'zh-Hans']
+LANGS = ['tr', 'en', 'es', 'zh-Hans']  # only the languages the game really has
+ios_langs.plist(pl, LANGS)
+ios_langs.write_files(ios / 'App', LANGS, {l: 'Flix Jump' for l in LANGS})
 with open(pl_path, 'wb') as f: plistlib.dump(pl, f)
 xc = ios / 'App' / 'Assets.xcassets'
 shutil.copy(app / 'store' / 'icon-1024.png', xc / 'AppIcon.appiconset' / 'AppIcon-512@2x.png')
@@ -94,5 +96,6 @@ if any(v.strip().strip('"') != '1' for v in re.findall(r'TARGETED_DEVICE_FAMILY\
 print('Validated iPhone-only TARGETED_DEVICE_FAMILY for', device_family_count, 'Xcode build configurations')
 if os.environ.get('BUILD_NUMBER'): s = re.sub(r'CURRENT_PROJECT_VERSION = [^;]+;', 'CURRENT_PROJECT_VERSION = %s;' % os.environ['BUILD_NUMBER'], s)
 if os.environ.get('APP_VERSION'): s = re.sub(r'MARKETING_VERSION = [^;]+;', 'MARKETING_VERSION = %s;' % os.environ['APP_VERSION'], s)
+s = ios_langs.project(s, LANGS)  # <lang>.lproj and PrivacyInfo.xcprivacy go into the app
 pbx.write_text(s)
 print('iOS project ready: portrait, iPhone only, icon, launch screen, AdMob app id', pl['GADApplicationIdentifier'], '| real ad units:', ', '.join(real_units) or 'none (test ads)')

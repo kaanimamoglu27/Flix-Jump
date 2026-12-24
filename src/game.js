@@ -2890,6 +2890,8 @@ function cText(c,t,x,y,maxW,px,col,o){o=o||{};t=o.raw?String(t):tr(t);c.textAlig
   if(o.sh){c.fillStyle=o.sh;c.fillText(t,x+o.so,y+o.so);}c.fillStyle=col;c.fillText(t,x,y);return s;}
 function cWrap(c,t,maxW){const L=[];let l='';t.split(' ').forEach(w=>{const n=l?l+' '+w:w;if(l&&c.measureText(n).width>maxW){L.push(l);l=w;}else l=n;});if(l)L.push(l);return L;}
 function cPara(c,t,x,y,maxW,h,px,col){t=tr(t);let s=px,L;for(;;){c.font=cFont(s,false);L=cWrap(c,t,maxW);if(L.length*s*1.22<=h||s<=22)break;s-=2;}
+  // balanced lines: no single word left on the last one
+  if(L.length>1)for(let w=maxW-20;w>maxW*.5;w-=20){const M=cWrap(c,t,w);if(M.length>L.length||M.some(q=>c.measureText(q).width>w))break;L=M;}
   c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=col;const lh=s*1.22;let yy=y+(h-L.length*lh)/2+s*.86;L.forEach(q=>{c.fillText(q,x,yy);yy+=lh;});}
 // the little scene behind the pet; x,y,w,h in card pixels
 function cScene(Q,k,x,y,w,h){const G=y+h-26,dots=(col,n,y0,hh)=>{for(let i=0;i<n;i++)Q(x+(i*37)%(w-2),y0+(i*23)%hh,2,1,col);};
@@ -2912,7 +2914,7 @@ function cScene(Q,k,x,y,w,h){const G=y+h-26,dots=(col,n,y0,hh)=>{for(let i=0;i<n
 const RESB={cat:['cat',{w:'#ef7d57',s:'#b13e53'}],dog:['dog',{w:'#e8b45a',b:'#c08552'}]}; // the colours used on the cards; other friends use their first coat
 const resCoat=k=>RESB[k]?RESB[k][1]:SP[k].coats[0];
 // d: {head, title, titleRaw, text, tags, scene, kind, coat, hearts, foot:{ic,t}}
-function drawCard(d){const cv=document.createElement('canvas');cv.width=CARD.W;cv.height=CARD.H;const c=cv.getContext('2d'),U=CARD.U;c.imageSmoothingEnabled=false;
+function drawCard(d){const cv=document.createElement('canvas');cv.width=CARD.W;cv.height=CARD.H;const c=cv.getContext('2d'),U=CARD.U;c.imageSmoothingEnabled=false;c.direction=LANG==='ar'?'rtl':'ltr';
   const Q=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x)*U,Math.round(y)*U,Math.round(w)*U,Math.round(h)*U);};
   const Bx=(x,y,w,h,col,b)=>{Q(x+2,y,w-4,h,'#1a1c2c');Q(x,y+2,w,h-4,'#1a1c2c');Q(x+1,y+1,w-2,h-2,'#1a1c2c');b=b||2;Q(x+b,y+b,w-2*b,h-2*b,col);};
   Q(0,0,216,270,'#12131f');for(let y=3;y<270;y+=6)for(let x=3;x<216;x+=6)Q(x,y,1,1,'#2a2d45');
@@ -2926,10 +2928,10 @@ function drawCard(d){const cv=document.createElement('canvas');cv.width=CARD.W;c
   s.rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.'&&s.map[ch])Q(px+x*k,py+float+y*k,k,k,s.map[ch]);}));
   // speech plate
   Bx(17,145,182,62,'#f4f4f4',3);
-  const lift=d.hearts!=null?0:4;cText(c,d.title,540,(164+lift)*U,840,d.hearts!=null?92:100,'#b13e53',{raw:d.titleRaw});
+  const lift=d.hearts!=null?0:1;cText(c,d.title,540,(164+lift)*U,840,d.hearts!=null?92:100,'#b13e53',{raw:d.titleRaw});
   if(d.hearts!=null){for(let i=0;i<5;i++){const on=i<d.hearts,H=SPR.heart,m={r:on?(d.gold?'#ffcd75':'#e22511'):'#c2c8d0'},hw=H[0].length;H.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch!=='.')Q(108-(5*(hw*2+3)-3)/2+i*(hw*2+3)+xx*2,168+yy*2,2,2,m.r);}));}
     cPara(c,d.text,540,184*U,860,21*U,42,'#1a1c2c');}
-  else cPara(c,d.text,540,173*U,860,31*U,44,'#1a1c2c');
+  else cPara(c,d.text,540,170*U,850,32*U,42,'#1a1c2c');
   // three tags
   const TC=['#ffcd75','#73eff7','#f29bb2'];d.tags.forEach((t,i)=>{const n=d.tags.length,w=(182-(n-1)*4)/n,x=17+i*(w+4);Bx(x,211,w,17,TC[i%3],2);cText(c,t,(x+w/2)*U,223*U+(LANG==='ar'?-4:2),(w-7)*U,42,'#1a1c2c');});
   cText(c,d.foot,540,239*U,900,40,'#f4f4f4',{raw:true});
@@ -2937,7 +2939,7 @@ function drawCard(d){const cv=document.createElement('canvas');cv.width=CARD.W;c
   const F2=SPR.flixA,fk=1;F2.forEach((r,yy)=>[...r].forEach((ch,xx)=>{const col=MAPS.flix[ch];if(ch!=='.'&&col)Q((LANG==='ar'?216-10-r.length:10)+xx*fk,268-F2.length*fk+yy*fk,fk,fk,col);}));
   const ar=LANG==='ar',tx=(ar?216-32:32)*U,al=ar?'right':'left';
   c.font=cFont(64);cText(c,'PATY',tx,265*U-4,300,64,'#ffcd75',{raw:true,al,sh:'#b13e53',so:5});c.font='bold 64px "Pixelify Sans",monospace';
-  cText(c,'App Store ve Google Play\'de ücretsiz',ar?10*U:206*U,265*U-8,640,38,'#94b0c2',{al:ar?'left':'right'});
+  cText(c,'Ücretsiz oyna · flixgamestudios.com',ar?10*U:206*U,265*U-8,640,38,'#94b0c2',{al:ar?'left':'right'});
   return cv;}
 const testCard=k=>drawCard({head:'Hangi dost sensin?',title:TR_RES[k].t,text:TR_RES[k].d,tags:TR_RES[k].g,scene:TR_RES[k].s,kind:k,coat:resCoat(k),foot:tr('En iyi anlaştığı dost')+': '+tr(SP[TR_RES[k].b].n)});
 function petCard(p){const h=hab(p),days=Math.max(1,Math.floor((S.gm-(p.born||0))/1440)+1),bl=bondLv(p);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paty 1.1: personality test, share cards, first-start language, purchase screen, rating window. Real Chrome, real touches.
 Usage: python3 tests/test_11.py [out_dir]   (same needs as regression.py)"""
-import base64, json, pathlib, sys
+import base64, json, pathlib, re, sys
 sys.argv, OUT = [sys.argv[0]], pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/paty11')
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import regression as R
@@ -12,7 +12,7 @@ DEV = {'se': (320, 568), 'mid': (375, 667), 'big': (393, 852)}
 FIT = """(sel)=>{const b=document.querySelector(sel+' .box'),r=b.getBoundingClientRect(),bad=[];
   if(r.left<0||r.right>innerWidth+1||r.top<0||r.bottom>innerHeight+1)bad.push('box outside screen');
   if(b.scrollWidth>b.clientWidth+1)bad.push('sideways scroll');
-  b.querySelectorAll('button').forEach(e=>{if(e.offsetParent&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+3))bad.push('cut: '+e.textContent);});return bad;}"""
+  b.querySelectorAll('button').forEach(e=>{if(!e.offsetParent)return;const q=document.createRange();q.selectNodeContents(e);const t=q.getBoundingClientRect(),k=e.getBoundingClientRect();if(t.left<k.left-1||t.right>k.right+1||t.top<k.top-2||t.bottom>k.bottom+2)bad.push('cut: '+e.textContent);});return bad;}"""
 
 
 def games(g):
@@ -74,8 +74,8 @@ def t_langs(b):
             if dn != 'mid': g.page.screenshot(path=str(OUT / ('sonuc-%s-%s.png' % (l, dn))))
             if dn == 'big':
                 (OUT / ('kart-%s.png' % l)).write_bytes(base64.b64decode(g.ev("()=>document.querySelector('.tscard').src").split(',')[1]))
-            g.tap('#mTest [data-close]'); g.w(100); g.page.locator('#panel [data-x=opts]').dispatch_event('pointerdown'); g.w(150)
-            g.tap('[data-po=card]'); g.w(250); ok(not g.ev(FIT, '#mTest'), '%s %s: pet card fits' % (l, dn))
+            g.tap('#mTest [data-close]'); g.w(100); g.tap('#mGames [data-close]'); g.w(150); g.tap('#panel [data-x=opts]'); g.w(600)
+            g.tap('[data-po=card]'); g.w(250); bad = g.ev(FIT, '#mTest'); ok(not bad and g.ev("()=>document.querySelectorAll('#mTest [data-ts]').length") == 1, '%s %s: pet card fits %s' % (l, dn, bad[:4]))
             if dn == 'big': (OUT / ('dost-%s.png' % l)).write_bytes(base64.b64decode(g.ev("()=>document.querySelector('.tscard').src").split(',')[1]))
             miss = g.ev("()=>[...__paty.MISS]"); ok(l == 'tr' or not miss, '%s %s: nothing untranslated %s' % (l, dn, miss[:4])); g.close('%s %s' % (l, dn))
 
@@ -87,7 +87,7 @@ def t_iap(b):
         g.ev("()=>document.getElementById('bShop').click()"); g.w(150); g.tap('#shTabs [data-stab=friends]'); g.w(100); g.tap('[data-buy=exotic]'); g.w(200)
         g.tap('[data-kind=fennec]'); g.w(150); g.tap('[data-ad=next]'); g.w(150); g.tap('[data-ad=done]'); g.w(250)
         ok(g.ev("()=>document.getElementById('mIap').classList.contains('open')"), l + ': too few gems opens the packs, nothing is charged')
-        t = g.ev("()=>document.getElementById('iapBody').innerText"); ok('55' in t, l + ': says how many gems are missing')
+        t = g.ev("()=>document.getElementById('iapBody').innerText"); nums = [int(x) for x in re.findall(r'[0-9]+', t)]; ok(any(nums[0] + x == 60 for x in nums[1:]), l + ': says how many gems are missing')
         tags = g.ev("()=>[...document.querySelectorAll('#iapBody .rar')].map(e=>e.textContent)"); ok(sum('15' in x for x in tags) == 2 and not any('20' in x for x in tags), l + ': bonus follows the real store price %s' % tags)
         ok(not g.ev(FIT, '#mIap'), l + ': purchase screen fits'); g.page.screenshot(path=str(OUT / ('satin-alma-%s.png' % l))); g.ctx.close()
     g = native(b, save([pet('cat', 'Boncuk')], level=12, gems=5)); g.start(); g.ev("()=>document.getElementById('bSet').click()"); g.w(100); g.tap('[data-s=noads]'); g.w(150)
@@ -111,7 +111,7 @@ def t_review(b):
 
 
 def t_invite(b):
-    g = Game(b, save([pet('cat', 'Boncuk')], level=2)); g.start(); L = g.all_lines(6); ok(any('sen bir dost olsaydın' in x for x in L), 'Flix asks once: %s' % L[-1:])
+    g = Game(b, save([pet('cat', 'Boncuk')], level=2, test={})); g.start(); L = g.all_lines(6); ok(any('sen bir dost olsaydın' in x for x in L), 'Flix asks once: %s' % L[-1:])
     g.page.screenshot(path=str(OUT / 'flix-soruyor.png')); g.page.reload(); g.w(300); g.start(); L = g.all_lines(3); ok(not any('sen bir dost olsaydın' in x for x in L), 'and never again'); g.close('invite')
 
 

@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q fonts-noto-core >/dev/null; pip install -q playwright pillow
-      - run: python3 src/build.py; mkdir -p out; set +e; python3 tests/test_11.py out > out/test_11.txt 2>&1; tail -40 out/test_11.txt; true
+      - run: python3 src/build.py; mkdir -p out; set +e; python3 tests/test_11.py out > out/test_11.txt 2>&1; tail -40 out/test_11.txt; python3 ci-ek/ekran.py out/barinak > out/ekran.txt 2>&1; true
       - uses: actions/upload-artifact@v4
         with: {name: yeni, path: out}
   eski-testler:
@@ -43,18 +43,18 @@ jobs:
       - name: Build
         run: |
           set -eo pipefail; mkdir -p "$RUNNER_TEMP/out"; python3 src/build.py; cd app; npm ci; npm run build; npx cap add ios --packagemanager CocoaPods
-          APP_VERSION=1.1 python3 tools/ios_setup.py; python3 tools/ads_audit.py | tee "$RUNNER_TEMP/out/ads_audit.txt"
+          APP_VERSION=1.1 python3 tools/ios_setup.py; python3 tools/ads_audit.py | tee "$RUNNER_TEMP/out/ads_audit.txt"; (cd ..; python3 ci-ek/prep.py app/ios/App/App/public)
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -n 40 | tee "$RUNNER_TEMP/out/xcodebuild.txt"
           APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app | head -1); echo "APP=$APP" >> $GITHUB_ENV
           ls "$APP" | tee "$RUNNER_TEMP/out/app.txt"; plutil -p "$APP/Info.plist" > "$RUNNER_TEMP/out/info.txt"; plutil -p "$APP/PrivacyInfo.xcprivacy" >> "$RUNNER_TEMP/out/info.txt"
       - name: Simulator
         run: |
           set +e; OUT="$RUNNER_TEMP/out"
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if d['name'].startswith('iPhone') and 'SE' not in d['name']];c.sort();print(c[-1][2])")
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if __import__('re').fullmatch(r'iPhone \d+( Pro)?',d['name'])];c.sort();print(c[-1][2])")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" "$APP"
           xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "App"' > "$OUT/console.log" 2>&1 & LP=$!
-          xcrun simctl launch "$UDID" com.flixtoys.paty > "$OUT/launch.txt" 2>&1; sleep 25; xcrun simctl io "$UDID" screenshot "$OUT/sim.png"
-          xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running.txt"; kill $LP; grep -E '⚡️|Share|Filesystem|InAppReview|rror' "$OUT/console.log" | head -200 > "$OUT/console_filtered.txt"; rm "$OUT/console.log"; true
+          xcrun simctl launch "$UDID" com.flixtoys.paty > "$OUT/launch.txt" 2>&1; for i in 1 2 3; do sleep 15; xcrun simctl io "$UDID" screenshot "$HOME/sim-$i.png" >> "$OUT/shot.txt" 2>&1; done; cp "$HOME"/sim-* "$OUT/"
+          xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running.txt"; kill $LP; grep -v CFBundle "$OUT/console.log" | grep -E '⚡️|TEST|UIActivityViewController|Filesystem|InAppReview|rror' | head -200 > "$OUT/console_filtered.txt"; rm "$OUT/console.log"; true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: ios, path: "${{ runner.temp }}/out"}
@@ -69,7 +69,20 @@ jobs:
         with: {distribution: temurin, java-version: 21}
       - run: |
           set -eo pipefail; mkdir -p out; python3 src/build.py; pip install -q pillow; cd app; npm ci --no-audit --no-fund; npm run build; npx cap add android
-          APP_VERSION=1.1 BUILD_NUMBER=1 python3 tools/android_setup.py; cd android; ./gradlew -q assembleDebug 2>&1 | tail -30; ls -la app/build/outputs/apk/debug | tee ../../out/apk.txt
+          APP_VERSION=1.1 BUILD_NUMBER=1 python3 tools/android_setup.py; (cd ..; python3 ci-ek/prep.py app/android/app/src/main/assets/public); cd android; ./gradlew -q assembleDebug 2>&1 | tail -30; ls -la app/build/outputs/apk/debug | tee ../../out/apk.txt
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        timeout-minutes: 16
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci-ek/android_share.sh com.flixtoys.paty out
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: android, path: out}

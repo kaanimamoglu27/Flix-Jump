@@ -36,7 +36,7 @@ def save(pets, hour=23, away_h=0, level=1, veteran=False, **kw):
          'tut': 99, 'view': 'salon', 'garden': False, 'c': {'feed': 5, 'pet': 5, 'play': 5, 'wash': 1, 'dirt': 0, 'toy': 0}, 'tasks': [], 'taskDay': day,
          'ads': 0, 'kickBest': 0, 'dayKick': 0, 'dayHappy': False, 'started': False, 'startDay': day - 1, 'gift': True, 'attic': False, 'decor': [],
          'album': {}, 'ach': {}, 'albumClaim': {}, 'streak': {'day': day, 'n': 1, 'claimed': day, 'total': 3}, 'week': None, 'starBest': 0, 'dayStar': 0,
-         'seasonGift': {}}
+         'seasonGift': {}, 'test': {'ask': 1}}  # Flix's one-time question about the test has its own check in test_11.py
     if veteran:  # out of the grace period: level 8, playing for a month
         s['level'] = max(level, 8); s['v'] = 4; s['firstTs'] = NOW - 30 * 24 * H; s['hiTs'] = s['lastTs']; s['tutV'] = 2; s['seasonLast'] = 99999
     s.update(kw)
@@ -45,7 +45,7 @@ def save(pets, hour=23, away_h=0, level=1, veteran=False, **kw):
 
 class Game:
     def __init__(self, b, sv=None, raw=None, native=False, dev=(393, 852), lang=None, extra=''):
-        self.ctx = b.new_context(viewport={'width': dev[0], 'height': dev[1]}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        self.ctx = b.new_context(viewport={'width': dev[0], 'height': dev[1]}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='tr-TR')
         init = ''
         if lang: init += "localStorage.setItem('paty_lang',%s);" % json.dumps(lang)
         if native: init += "window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{}};"

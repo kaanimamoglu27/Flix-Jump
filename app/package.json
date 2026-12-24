@@ -1,0 +1,30 @@
+{
+  "name": "paty",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paty by Flix Toys - Capacitor 8 wrapper",
+  "scripts": {
+    "build": "python3 tools/build_www.py && node tools/minify.js",
+    "sync": "npm run build && npx cap sync ios && python3 tools/ios_setup.py",
+    "ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "8.3.0",
+    "@capacitor-community/in-app-review": "^8.0.0",
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/share": "^8.0.4",
+    "@capacitor/status-bar": "^8.0.4",
+    "cordova-plugin-purchase": "^13.19.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
+    "clean-css": "^5.3.3",
+    "terser": "^5.36.0"
+  }
+}

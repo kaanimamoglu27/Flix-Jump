@@ -1,0 +1,85 @@
+# Paty 1.1 denemesi. Paty'nin kendi deposuna yazma izni olmadığı için testler burada, yalnızca bu dalda çalışır; Flix Jump'a dokunmaz.
+name: Paty 1.1 test
+on:
+  push:
+    branches: ['paty-1.1-test']
+permissions:
+  contents: write
+concurrency:
+  group: paty-1.1-test
+  cancel-in-progress: true
+jobs:
+  yeni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q fonts-noto-core >/dev/null; pip install -q playwright pillow
+      - run: python3 src/build.py; mkdir -p out; set +e; python3 tests/test_11.py out > out/test_11.txt 2>&1; tail -40 out/test_11.txt; true
+      - uses: actions/upload-artifact@v4
+        with: {name: yeni, path: out}
+  eski-testler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        surum: [yeni, eski]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright
+      - run: python3 src/build.py; if [ "${{ matrix.surum }}" = eski ]; then cp eski/index.html index.html; fi; mkdir -p out; set +e; python3 tests/regression.py > out/regression-${{ matrix.surum }}.txt 2>&1; tail -30 out/regression-${{ matrix.surum }}.txt; true
+      - uses: actions/upload-artifact@v4
+        with: {name: "reg-${{ matrix.surum }}", path: out}
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          X=$(ls -d /Applications/Xcode_27*.app | grep -viE 'beta|release_candidate|_rc' | sort -V | tail -1); sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+      - name: Build
+        run: |
+          set -eo pipefail; mkdir -p "$RUNNER_TEMP/out"; python3 src/build.py; cd app; npm ci; npm run build; npx cap add ios --packagemanager CocoaPods
+          APP_VERSION=1.1 python3 tools/ios_setup.py; python3 tools/ads_audit.py | tee "$RUNNER_TEMP/out/ads_audit.txt"
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -n 40 | tee "$RUNNER_TEMP/out/xcodebuild.txt"
+          APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app | head -1); echo "APP=$APP" >> $GITHUB_ENV
+          ls "$APP" | tee "$RUNNER_TEMP/out/app.txt"; plutil -p "$APP/Info.plist" > "$RUNNER_TEMP/out/info.txt"; plutil -p "$APP/PrivacyInfo.xcprivacy" >> "$RUNNER_TEMP/out/info.txt"
+      - name: Simulator
+        run: |
+          set +e; OUT="$RUNNER_TEMP/out"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if d['name'].startswith('iPhone') and 'SE' not in d['name']];c.sort();print(c[-1][2])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" "$APP"
+          xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "App"' > "$OUT/console.log" 2>&1 & LP=$!
+          xcrun simctl launch "$UDID" com.flixtoys.paty > "$OUT/launch.txt" 2>&1; sleep 25; xcrun simctl io "$UDID" screenshot "$OUT/sim.png"
+          xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running.txt"; kill $LP; grep -E '⚡️|Share|Filesystem|InAppReview|rror' "$OUT/console.log" | head -200 > "$OUT/console_filtered.txt"; rm "$OUT/console.log"; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ios, path: "${{ runner.temp }}/out"}
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: |
+          set -eo pipefail; mkdir -p out; python3 src/build.py; pip install -q pillow; cd app; npm ci --no-audit --no-fund; npm run build; npx cap add android
+          APP_VERSION=1.1 BUILD_NUMBER=1 python3 tools/android_setup.py; cd android; ./gradlew -q assembleDebug 2>&1 | tail -30; ls -la app/build/outputs/apk/debug | tee ../../out/apk.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: android, path: out}
+  sonuc:
+    needs: [yeni, eski-testler, ios, android]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: s}
+      - run: |
+          cd s; git init -q; git checkout -q -b paty-1.1-sonuc; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "Paty 1.1 test ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" paty-1.1-sonuc

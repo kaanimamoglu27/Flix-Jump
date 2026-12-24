@@ -1,0 +1,87 @@
+# Yalnız guncelleme-indirme-test dalında çalışır. Mağazaya ya da TestFlight'a hiçbir şey yüklemez.
+name: Indirme test
+on:
+  push:
+    branches: ['guncelleme-indirme-test']
+permissions:
+  contents: write
+concurrency:
+  group: guncelleme-indirme-test
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright pillow; sudo apt-get install -y -q fonts-noto-core fonts-noto-cjk >/dev/null
+      - run: python3 src/build.py; python3 app/tools/build_www.py; mkdir -p out; set +e; node app/tools/test_flix_review.js > out/review.txt; python3 app/tools/test_14.py out > out/test.txt 2>&1; tail -80 out/test.txt; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: web, path: out}
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          X=$(ls -d /Applications/Xcode_27*.app | grep -viE 'beta|release_candidate|_rc' | sort -V | tail -1); sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+          pip3 install --break-system-packages -q pillow || true
+      - name: Build
+        run: |
+          set -eo pipefail; mkdir -p "$RUNNER_TEMP/out"; python3 src/build.py; python3 app/tools/build_www.py; cd app; npm ci --no-audit --no-fund; export APP_VERSION=1.4.0 BUILD_NUMBER=1; npm run build; npx cap add ios --packagemanager CocoaPods; python3 tools/ios_setup.py; python3 tools/ads_audit.py
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -n 40 | tee "$RUNNER_TEMP/out/xcodebuild.txt"
+          APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphonesimulator/*.app | head -1); echo "APP=$APP" >> $GITHUB_ENV
+          (ls "$APP"; ls "$APP/public"; for f in "$APP"/*.lproj/InfoPlist.strings; do echo "$f"; plutil -p "$f"; done) | tee "$RUNNER_TEMP/out/app.txt"
+          plutil -p "$APP/Info.plist" > "$RUNNER_TEMP/out/info.txt"; plutil -p "$APP/PrivacyInfo.xcprivacy" >> "$RUNNER_TEMP/out/info.txt"
+      - name: Simulator
+        timeout-minutes: 14
+        continue-on-error: true
+        run: |
+          set +e; OUT="$RUNNER_TEMP/out"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;j=json.load(sys.stdin);c=[(r,d['name'],d['udid']) for r,ds in j['devices'].items() for d in ds if d['name'].startswith('iPhone') and not any(q in d['name'] for q in ('SE','Duo','Fold','Air','e ('))];c.sort();print(c[-1][2])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" "$APP"
+          xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "App"' > "$OUT/console.log" 2>&1 & LP=$!
+          xcrun simctl launch "$UDID" com.flixtoys.jump > "$OUT/launch.txt" 2>&1; sleep 30; for i in 1 2 3 4; do (xcrun simctl io "$UDID" screenshot "$OUT/sim.png" 2>&1 & S=$!; for k in $(seq 60); do kill -0 $S 2>/dev/null || break; sleep 1; done; kill -9 $S 2>/dev/null); [ -s "$OUT/sim.png" ] && break; sleep 10; done
+          xcrun simctl spawn "$UDID" launchctl list | grep -i flixtoys > "$OUT/running.txt"; kill $LP; grep -E '⚡️|Share|Filesystem|InAppReview|rror' "$OUT/console.log" | head -200 > "$OUT/console_filtered.txt"; rm "$OUT/console.log"; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ios, path: "${{ runner.temp }}/out"}
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: |
+          set -eo pipefail; mkdir -p out; python3 src/build.py; python3 app/tools/build_www.py; pip install -q pillow; cd app; npm ci --no-audit --no-fund; export APP_VERSION=1.4.0 BUILD_NUMBER=1; npm install --no-save --no-audit --no-fund @capacitor/android@$(node -p "require('./node_modules/@capacitor/core/package.json').version"); npm run build; npx cap add android; python3 tools/android_setup.py
+          cd android; ./gradlew -q assembleDebug 2>&1 | tail -30; ls -la app/build/outputs/apk/debug | tee ../../out/apk.txt; test -f app/build/outputs/apk/debug/app-debug.apk
+          grep -n "cache-path" app/src/main/res/xml/file_paths.xml | tee -a ../../out/apk.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: android, path: out}
+  sonuc-web:
+    needs: [web]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: s}
+      - run: |
+          cd s; echo '${{ needs.web.result }} suruyor suruyor' > durum.txt; git init -q; git checkout -q -b guncelleme-indirme-sonuc; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "Test ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" guncelleme-indirme-sonuc
+  sonuc:
+    needs: [web, ios, android, sonuc-web]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: s}
+      - run: |
+          cd s; echo '${{ needs.web.result }} ${{ needs.ios.result }} ${{ needs.android.result }}' > durum.txt; git init -q; git checkout -q -b guncelleme-indirme-sonuc; git add -A; git -c user.name=ci -c user.email=ci@example.com commit -qm "Test ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" guncelleme-indirme-sonuc

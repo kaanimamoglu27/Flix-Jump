@@ -1,0 +1,6 @@
+total 10028
+drwxr-xr-x 2 runner runner     4096 Dec 24 14:16 .
+drwxr-xr-x 3 runner runner     4096 Dec 24 14:15 ..
+-rw-r--r-- 1 runner runner 10253155 Dec 24 14:15 app-debug.apk
+-rw-r--r-- 1 runner runner      401 Dec 24 14:16 output-metadata.json
+4:    <cache-path name="my_cache_images" path="." />

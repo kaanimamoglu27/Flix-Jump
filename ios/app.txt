@@ -1,0 +1,73 @@
+App
+AppIcon60x60@2x.png
+AppIcon76x76@2x~ipad.png
+ar.lproj
+Assets.car
+Base.lproj
+capacitor.config.json
+config.xml
+de.lproj
+en.lproj
+es.lproj
+fr.lproj
+Frameworks
+GoogleMobileAdsResources.bundle
+Info.plist
+PkgInfo
+PrivacyInfo.xcprivacy
+public
+tr.lproj
+UserMessagingPlatformResources.bundle
+zh-Hans.lproj
+ads-config.js
+ads.js
+cordova_plugins.js
+cordova.js
+flix-privacy.js
+flix-review.js
+flix-share.js
+index.html
+native-bridge.js
+plugins
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/ar.lproj/InfoPlist.strings
+{
+  "CFBundleDisplayName" => "Flix Jump"
+  "NSPhotoLibraryAddUsageDescription" => "يُستخدم هذا لحفظ بطاقتك في صورك."
+  "NSUserTrackingUsageDescription" => "يُستخدم هذا لعرض إعلانات أكثر ملاءمة لك. إذا رفضت، تعمل اللعبة بالطريقة نفسها تمامًا."
+}
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/de.lproj/InfoPlist.strings
+{
+  "CFBundleDisplayName" => "Flix Jump"
+  "NSPhotoLibraryAddUsageDescription" => "Damit wird deine Karte in deinen Fotos gespeichert."
+  "NSUserTrackingUsageDescription" => "Damit wird dir passendere Werbung angezeigt. Wenn du ablehnst, funktioniert das Spiel genau gleich."
+}
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/en.lproj/InfoPlist.strings
+{
+  "CFBundleDisplayName" => "Flix Jump"
+  "NSPhotoLibraryAddUsageDescription" => "This is used to save your card to your photos."
+  "NSUserTrackingUsageDescription" => "This is used to show you more relevant ads. If you say no, the game works exactly the same."
+}
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/es.lproj/InfoPlist.strings
+{
+  "CFBundleDisplayName" => "Flix Jump"
+  "NSPhotoLibraryAddUsageDescription" => "Se usa para guardar tu tarjeta en tus fotos."
+  "NSUserTrackingUsageDescription" => "Se usa para mostrarte anuncios más relevantes. Si dices que no, el juego funciona exactamente igual."
+}
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/fr.lproj/InfoPlist.strings
+{
+  "CFBundleDisplayName" => "Flix Jump"
+  "NSPhotoLibraryAddUsageDescription" => "Cela sert à enregistrer votre carte dans vos photos."
+  "NSUserTrackingUsageDescription" => "Cela sert à vous montrer des publicités plus pertinentes. Si vous refusez, le jeu fonctionne exactement de la même façon."
+}
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/tr.lproj/InfoPlist.strings
+{
+  "CFBundleDisplayName" => "Flix Jump"
+  "NSPhotoLibraryAddUsageDescription" => "Paylaşım kartını fotoğraflarına kaydetmek için kullanılır."
+  "NSUserTrackingUsageDescription" => "Reklamları sana daha uygun göstermek için kullanılır. Hayır dersen oyun aynı şekilde çalışır."
+}
+/Users/runner/work/_temp/dd/Build/Products/Release-iphonesimulator/App.app/zh-Hans.lproj/InfoPlist.strings
+{
+  "CFBundleDisplayName" => "Flix Jump"
+  "NSPhotoLibraryAddUsageDescription" => "用于将您的分享卡片保存到照片中。"
+  "NSUserTrackingUsageDescription" => "用于向您展示更相关的广告。如果您选择不允许，游戏的运行方式完全相同。"
+}

@@ -1,0 +1,194 @@
+ok   first start on a tr-TR phone is in tr
+ok   tr-TR: PLAY shows how to play first
+ok   tr-TR: then the first level
+ok   first tr-TR: no page errors []
+ok   first start on a en-US phone is in en
+ok   en-US: PLAY shows how to play first
+ok   en-US: then the first level
+ok   first en-US: no page errors []
+ok   first start on a es-MX phone is in es
+ok   es-MX: PLAY shows how to play first
+ok   es-MX: then the first level
+ok   first es-MX: no page errors []
+ok   first start on a zh-CN phone is in zh
+ok   zh-CN: PLAY shows how to play first
+ok   zh-CN: then the first level
+ok   first zh-CN: no page errors []
+ok   first start on a de-DE phone is in de
+ok   de-DE: PLAY shows how to play first
+ok   de-DE: then the first level
+ok   first de-DE: no page errors []
+ok   first start on a ar-SA phone is in ar
+ok   ar-SA: PLAY shows how to play first
+ok   ar-SA: then the first level
+ok   first ar-SA: no page errors []
+ok   first start on a pt-BR phone is in en
+ok   pt-BR: PLAY shows how to play first
+ok   pt-BR: then the first level
+ok   first pt-BR: no page errors []
+ok   ios-tr skin: every buy button has a price ['₺59,99']
+ok   ios-tr skin: money buttons only with store products
+ok   ios-tr theme: every buy button has a price ['₺59,99', '₺69,99']
+ok   ios-tr theme: money buttons only with store products
+ok   ios-tr pack: every buy button has a price ['₺19,99', '₺49,99', '₺99,99', '₺199,99', '₺29,99', '₺349,99', '₺79,99']
+ok   ios-tr pack: money buttons only with store products
+ok   ios-tr: labels come from the prices ['%20 fazla', '%60 fazla', '%100 fazla']
+ok   ios-tr: explains the shop, restore is there
+ok   ios-tr: restore answers truthfully
+ok   shop ios-tr: no page errors []
+ok   ios-en skin: every buy button has a price ['₺59,99']
+ok   ios-en skin: money buttons only with store products
+ok   ios-en theme: every buy button has a price ['₺59,99', '₺69,99']
+ok   ios-en theme: money buttons only with store products
+ok   ios-en pack: every buy button has a price ['₺19,99', '₺49,99', '₺99,99', '₺199,99', '₺29,99', '₺349,99', '₺79,99']
+ok   ios-en pack: money buttons only with store products
+ok   ios-en: labels come from the prices ['20% more', '60% more', '100% more']
+ok   ios-en: explains the shop, restore is there
+ok   ios-en: restore answers truthfully
+ok   shop ios-en: no page errors []
+ok   ios-es skin: every buy button has a price ['₺59,99']
+ok   ios-es skin: money buttons only with store products
+ok   ios-es theme: every buy button has a price ['₺59,99', '₺69,99']
+ok   ios-es theme: money buttons only with store products
+ok   ios-es pack: every buy button has a price ['₺19,99', '₺49,99', '₺99,99', '₺199,99', '₺29,99', '₺349,99', '₺79,99']
+ok   ios-es pack: money buttons only with store products
+ok   ios-es: labels come from the prices ['20% más', '60% más', '100% más']
+ok   ios-es: explains the shop, restore is there
+ok   ios-es: restore answers truthfully
+ok   shop ios-es: no page errors []
+ok   ios-zh skin: every buy button has a price ['₺59,99']
+ok   ios-zh skin: money buttons only with store products
+ok   ios-zh theme: every buy button has a price ['₺59,99', '₺69,99']
+ok   ios-zh theme: money buttons only with store products
+ok   ios-zh pack: every buy button has a price ['₺19,99', '₺49,99', '₺99,99', '₺199,99', '₺29,99', '₺349,99', '₺79,99']
+ok   ios-zh pack: money buttons only with store products
+ok   ios-zh: labels come from the prices ['多20%', '多60%', '多100%']
+ok   ios-zh: explains the shop, restore is there
+ok   ios-zh: restore answers truthfully
+ok   shop ios-zh: no page errors []
+ok   android-urunsuz-tr skin: every buy button has a price []
+ok   android-urunsuz-tr skin: money buttons only with store products
+ok   android-urunsuz-tr theme: every buy button has a price []
+ok   android-urunsuz-tr theme: money buttons only with store products
+ok   android-urunsuz-tr: says that prices are loading
+ok   android-urunsuz-tr pack: every buy button has a price []
+ok   android-urunsuz-tr pack: money buttons only with store products
+ok   android-urunsuz-tr: labels come from the prices []
+ok   android-urunsuz-tr: explains the shop, restore is there
+ok   android-urunsuz-tr: restore answers truthfully
+ok   shop android-urunsuz-tr: no page errors []
+ok   android-urunsuz-en skin: every buy button has a price []
+ok   android-urunsuz-en skin: money buttons only with store products
+ok   android-urunsuz-en theme: every buy button has a price []
+ok   android-urunsuz-en theme: money buttons only with store products
+ok   android-urunsuz-en: says that prices are loading
+ok   android-urunsuz-en pack: every buy button has a price []
+ok   android-urunsuz-en pack: money buttons only with store products
+ok   android-urunsuz-en: labels come from the prices []
+ok   android-urunsuz-en: explains the shop, restore is there
+ok   android-urunsuz-en: restore answers truthfully
+ok   shop android-urunsuz-en: no page errors []
+ok   android-urunsuz-es skin: every buy button has a price []
+ok   android-urunsuz-es skin: money buttons only with store products
+ok   android-urunsuz-es theme: every buy button has a price []
+ok   android-urunsuz-es theme: money buttons only with store products
+ok   android-urunsuz-es: says that prices are loading
+ok   android-urunsuz-es pack: every buy button has a price []
+ok   android-urunsuz-es pack: money buttons only with store products
+ok   android-urunsuz-es: labels come from the prices []
+ok   android-urunsuz-es: explains the shop, restore is there
+ok   android-urunsuz-es: restore answers truthfully
+ok   shop android-urunsuz-es: no page errors []
+ok   android-urunsuz-zh skin: every buy button has a price []
+ok   android-urunsuz-zh skin: money buttons only with store products
+ok   android-urunsuz-zh theme: every buy button has a price []
+ok   android-urunsuz-zh theme: money buttons only with store products
+ok   android-urunsuz-zh: says that prices are loading
+ok   android-urunsuz-zh pack: every buy button has a price []
+ok   android-urunsuz-zh pack: money buttons only with store products
+ok   android-urunsuz-zh: labels come from the prices []
+ok   android-urunsuz-zh: explains the shop, restore is there
+ok   android-urunsuz-zh: restore answers truthfully
+ok   shop android-urunsuz-zh: no page errors []
+ok   result buttons ignore taps in the first second, no ad by itself [0, 'over', 1, 'level', 3]
+ok   three fast taps on Tekrar: one ad, one restart [0, 'over', 1, 'level', 3]
+ok   lock: no page errors []
+ok   tr-endless: played to a result {'state': 'over', 'mode': 'endless', 'n': 6, 'won': False, 'score': 596, 'pct': None, 'alt': 4216}
+ok   tr-endless se: result fits, share button clear of ad buttons []
+ok   tr-endless: button text
+ok   tr-endless: picture goes to the share sheet, no ad {'f': [['flix-jump.png', 'CACHE', 3185420]], 's': [{'title': 'Flix Jump', 'text': 'Flix Jump sonsuz modda 596 puan yaptım. Beni geçebilir misin? https://www.fli
+ok   tr-endless: text says the real result: Flix Jump sonsuz modda 596 puan yaptım. Beni geçebilir misin? https://www.flixgamestudios.com/indir/jump/
+ok   tr-endless: buttons work again
+ok   tr-endless: no page errors []
+ok   en-level: played to a result {'state': 'over', 'mode': 'level', 'n': 1, 'won': False, 'score': 175, 'pct': 34, 'alt': 1556}
+ok   en-level big: result fits, share button clear of ad buttons []
+ok   en-level: button text
+ok   en-level: picture goes to the share sheet, no ad {'f': [['flix-jump.png', 'CACHE', 1490500]], 's': [{'title': 'Flix Jump', 'text': 'I got 34% of the way up level 1 of Flix Jump. Can you reach the top? https://
+ok   en-level: text says the real result: I got 34% of the way up level 1 of Flix Jump. Can you reach the top? https://www.flixgamestudios.com/indir/jump/
+ok   en-level: buttons work again
+ok   en-level: no page errors []
+ok   es-endless: played to a result {'state': 'over', 'mode': 'endless', 'n': 6, 'won': False, 'score': 386, 'pct': None, 'alt': 3067}
+ok   es-endless max: result fits, share button clear of ad buttons []
+ok   es-endless: button text
+ok   es-endless: picture goes to the share sheet, no ad {'f': [['flix-jump.png', 'CACHE', 222276]], 's': [{'title': 'Flix Jump', 'text': 'Hice 386 puntos en el modo infinito de Flix Jump. ¿Puedes superarme? https://w
+ok   es-endless: text says the real result: Hice 386 puntos en el modo infinito de Flix Jump. ¿Puedes superarme? https://www.flixgamestudios.com/indir/jump/
+ok   es-endless: buttons work again
+ok   es-endless: no page errors []
+ok   zh-level: played to a result {'state': 'over', 'mode': 'level', 'n': 1, 'won': False, 'score': 273, 'pct': 40, 'alt': 1837}
+ok   zh-level mid: result fits, share button clear of ad buttons []
+ok   zh-level: button text
+ok   zh-level: picture goes to the share sheet, no ad {'f': [['flix-jump.png', 'CACHE', 1735580]], 's': [{'title': 'Flix Jump', 'text': '我在 Flix Jump 第1关爬到了40%，你能到达塔顶吗？ https://www.flixgamestudios.com/indir/jump/',
+ok   zh-level: text says the real result: 我在 Flix Jump 第1关爬到了40%，你能到达塔顶吗？ https://www.flixgamestudios.com/indir/jump/
+ok   zh-level: buttons work again
+ok   zh-level: no page errors []
+ok   tr: level 14 result
+ok   tr se: win result fits []
+ok   win tr se: no page errors []
+ok   en: level 14 result
+ok   en se: win result fits []
+ok   win en se: no page errors []
+ok   es: level 14 result
+ok   es se: win result fits []
+ok   win es se: no page errors []
+ok   zh: level 14 result
+ok   zh se: win result fits []
+ok   win zh se: no page errors []
+ok   fr: level 14 result
+ok   fr se: win result fits []
+ok   win fr se: no page errors []
+ok   de: level 14 result
+ok   de se: win result fits []
+ok   win de se: no page errors []
+ok   ar: level 14 result
+ok   ar se: win result fits []
+ok   win ar se: no page errors []
+ok   tr: level 14 result
+ok   tr max: win result fits []
+ok   win tr max: no page errors []
+ok   en: level 14 result
+ok   en max: win result fits []
+ok   win en max: no page errors []
+ok   es: level 14 result
+ok   es max: win result fits []
+ok   win es max: no page errors []
+ok   zh: level 14 result
+ok   zh max: win result fits []
+ok   win zh max: no page errors []
+ok   fr: level 14 result
+ok   fr max: win result fits []
+ok   win fr max: no page errors []
+ok   de: level 14 result
+ok   de max: win result fits []
+ok   win de max: no page errors []
+ok   ar: level 14 result
+ok   ar max: win result fits []
+ok   win ar max: no page errors []
+ok   share cancel: message ""
+ok   cancel: no page errors []
+ok   share fail: message "Paylaşılamadı. Biraz sonra tekrar dene."
+ok   fail: no page errors []
+ok   web without a share window: the card is downloaded
+ok   web: no page errors []
+ok   no share button for a very short run
+ok   short: no page errors []
+193 passed, 0 failed

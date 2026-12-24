@@ -1,0 +1,1 @@
+5532	0	UIKitApplication:com.flixtoys.paty[ea9c][rb-legacy]

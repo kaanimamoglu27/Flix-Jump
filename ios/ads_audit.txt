@@ -1,0 +1,30 @@
+✅ PASS GADApplicationIdentifier biçimi doğru — ca-app-pub-9939733946730095~2924028181
+✅ PASS AdMob uygulama kimliği GERÇEK — ca-app-pub-9939733946730095~2924028181
+✅ PASS Reklam birimi rewarded GERÇEK — ca-app-pub-9939733946730095/1391454661
+✅ PASS Reklam birimi interstitial GERÇEK — ca-app-pub-9939733946730095/6237633416
+✅ PASS forceTestAds kapalı
+✅ PASS İzin sırası: Google UMP → Apple ATT → AdMob başlatma — ads.js
+✅ PASS ATT uygulama tam açıldıktan sonra soruluyor — whenActive()
+✅ PASS ATT metni Info.plist'te (TR) — Reklamları sana daha uygun göstermek için kullanılır. Hayır 
+✅ PASS ATT metni 6 dilde (InfoPlist.strings, Xcode projesinde kayıtlı) — tr, en, ar, fr, de, es
+✅ PASS SKAdNetworkItems: Google listesi (≥50, tekrarsız) — 51 kimlik
+✅ PASS Ödüllü reklam yalnızca AdMob ödül sinyaliyle ödül veriyor
+✅ PASS addListener Promise.resolve ile sarılı (yüklenen reklam gösterilebiliyor)
+✅ PASS Banner kapalı (şirket politikası: banner yok)
+✅ PASS "Reklamsız" alınınca ara reklam yüklenmiyor ve gösterilmiyor
+✅ PASS Reklam içerik sınırı G (General) — General
+✅ PASS Çocuklara yönelik değil (genel kitle) – TFCD kapalı, politika ile uyumlu
+✅ PASS AdMob eklentisi 8.3.0'a sabit — kurulu 8.3.0, package.json 8.3.0
+✅ PASS Yalnızca iPhone (TARGETED_DEVICE_FAMILY = 1) — 1
+✅ PASS Yalnızca dikey
+✅ PASS ITSAppUsesNonExemptEncryption = NO
+✅ PASS PrivacyInfo.xcprivacy uygulamada (Xcode projesinde kayıtlı)
+✅ PASS Build numarası düz sayı — sürüm 1.1, build 1
+✅ PASS IAP kimlikleri: native-bridge.js = metadata.json — tüketilebilir paty_coins_1200, paty_coins_3000, paty_coins_500, paty_gems_120, paty_gems_300, paty_gems_50, tüketilemez paty_noads
+✅ PASS IAP kimlikleri oyunda (PRODUCTS) tanımlı — 7 ürün
+✅ PASS Altın paketleri tüketilebilir olarak kayıtlı — paty_coins_500, paty_coins_1200, paty_coins_3000
+✅ PASS Geri yükleme yalnızca tüketilemez ürünleri verir (altın/elmas paketi tekrar verilmez)
+✅ PASS realOwned (virtual.* sayılmaz) ve önce teslim, sonra finish
+✅ PASS IAP metinleri 6 dilde (ad ≤30, açıklama ≤45) ve inceleme görselleri var — 7 ürün
+✅ PASS Ganimet kutusu yok: barınak yenileme ücretsiz (altın/elmasla rastgele dost yok)
+::notice title=Reklam kontrolü::AdMob — App ID: GERÇEK | rewarded: GERÇEK | interstitial: GERÇEK ; 29 geçti, 0 uyarı, 0 kaldı

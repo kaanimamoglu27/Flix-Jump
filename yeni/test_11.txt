@@ -1,0 +1,65 @@
+PASS first start with ['de-DE', 'en'] opens in de (got de)
+PASS first start with ['ar-SA'] opens in ar (got ar)
+PASS first start with ['it-IT', 'en'] opens in tr (got tr)
+PASS first start with ['tr-TR', 'en'] opens in tr (got tr)
+PASS first start with ['en-US'] opens in en (got en)
+PASS first start with ['de-DE', 'tr'] opens in tr (got tr)
+PASS a player with a save and no saved language stays in Turkish
+PASS Geri goes one question back
+PASS dog-like answers give the dog (got dog)
+PASS first finish pays 30 coins
+PASS web: the card is downloaded
+PASS second time: new result, no second reward
+PASS the result leads to the shelter
+PASS the card is still there after a restart
+PASS flow: no console errors []
+PASS fast double taps do not run through the questions (2)
+PASS a broken test save does not crash
+PASS mash: no console errors []
+PASS tr se: test and result fit []
+FAIL t_langs crashed: 'NoneType' object is not subscriptable
+PASS tr: too few gems opens the packs, nothing is charged
+PASS tr: says how many gems are missing
+PASS tr: bonus follows the real store price ['+%15', 'Yeter', '+%45', 'Yeter', '+%15', '+%45']
+PASS tr: purchase screen fits
+PASS en: too few gems opens the packs, nothing is charged
+PASS en: says how many gems are missing
+PASS en: bonus follows the real store price ['+15%', 'Enough', '+45%', 'Enough', '+15%', '+45%']
+PASS en: purchase screen fits
+PASS ar: too few gems opens the packs, nothing is charged
+PASS ar: says how many gems are missing
+PASS ar: bonus follows the real store price ['+15%', 'يكفي', '+45%', 'يكفي', '+15%', '+45%']
+PASS ar: purchase screen fits
+PASS fr: too few gems opens the packs, nothing is charged
+PASS fr: says how many gems are missing
+PASS fr: bonus follows the real store price ['+15%', 'Suffit', '+45%', 'Suffit', '+15%', '+45%']
+PASS fr: purchase screen fits
+PASS de: too few gems opens the packs, nothing is charged
+PASS de: says how many gems are missing
+PASS de: bonus follows the real store price ['+15%', 'Reicht', '+45%', 'Reicht', '+15%', '+45%']
+PASS de: purchase screen fits
+PASS es: too few gems opens the packs, nothing is charged
+PASS es: says how many gems are missing
+PASS es: bonus follows the real store price ['+15%', 'Alcanza', '+45%', 'Alcanza', '+15%', '+45%']
+PASS es: purchase screen fits
+PASS no store price yet: no bonus claim
+PASS ok: one picture and the link go to the share sheet: Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https://www.flixgamestudios.com/indir/paty/
+PASS ok: message only when it failed (False)
+PASS ok: the button works again
+PASS cancel: one picture and the link go to the share sheet: Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https://www.flixgamestudios.com/indir/paty/
+PASS cancel: message only when it failed (False)
+PASS cancel: the button works again
+PASS fail: one picture and the link go to the share sheet: Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https://www.flixgamestudios.com/indir/paty/
+PASS fail: message only when it failed (Paylaşım penceresi açılamadı. Birazdan tekrar dene.)
+PASS fail: the button works again
+PASS rating window, 2 days: 0 (want 0)
+PASS rating window, 3rd day: 1 (want 1)
+PASS rating window, 3rd day, unhappy pet too: 1 (want 1)
+PASS rating window, asked 10 days ago: 0 (want 0)
+PASS rating window, asked 3 times: 0 (want 0)
+PASS Flix asks once: ['Aklıma takıldı: sen bir dost olsaydın hangisi olurdun? 6 soruda bulalım mı?']
+PASS and never again
+PASS invite: no console errors []
+
+62 checks, 1 failed
+t_langs crashed: 'NoneType' object is not subscriptable

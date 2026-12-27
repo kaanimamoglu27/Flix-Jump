@@ -44,7 +44,8 @@ const snapW=w=>PLAT_W.reduce((a,b)=>Math.abs(b-w)<Math.abs(a-w)?b:a);
 function F(){return LV.f||{};}
 let altBase=0,ckLv=0;
 function ckBase(L){return L.boss?L.alt-420:Math.round(L.alt*.5);}
-function resetWorld(base){altBase=base||0;
+let halfUp=false;
+function resetWorld(base){halfUp=false;altBase=base||0;
   plats=[];items=[];coins=[];tuys=[];ens=[];shots=[];orbs=[];parts=[];popups=[];boss=null;
   quipN=Math.floor(altBase/2600);alt=altBase;bonus=0;shake=0;dyingT=0;winT=0;lastEnemyY=0;runCoins=0;runTuy=0;superCh=0;passedBest=false;revived=false;genDone=false;goalY=null;windT=0;segN=0;doubled=false;
   plats.push(mkPlat(0,0,GW,'ground'));
@@ -189,7 +190,7 @@ function update(){
     if(Math.hypot(PL.x-ix,PL.y-iy)<PL.hw+20){it.got=true;Sfx.power();vib(20);sparkle(ix,iy,14,[TH.C.white,TH.C.cyan,TH.C.yellow]);
       if(it.kind==='wing'){PL.wing=140;popup(ix,iy-20,t('wing'),'#ffc20e',22);}else{PL.shield=1;popup(ix,iy-20,t('shield'),'#2fe8ff',22);}}}
   for(const c of coins){c.t+=.07;if(c.got||!playing||PL.dead)continue;if(Math.hypot(PL.x-c.x,PL.y-10-c.y)<PL.hw+14){c.got=true;runCoins++;bonus+=5;superCh=Math.min(1,superCh+1/25);updSuper();Sfx.coin(runCoins%8);sparkle(c.x,c.y,5,[TH.C.gold,TH.C.white]);}}
-  for(const q of tuys){q.t++;if(q.got||!playing||PL.dead)continue;if(Math.hypot(PL.x-q.x,PL.y-10-q.y)<PL.hw+18){q.got=true;runTuy++;Sfx.unlock();vib(20);popup(q.x,q.y-20,'+1','#ffc20e',22);sparkle(q.x,q.y,14,[TH.C.blue,TH.C.green,TH.C.yellow]);}}
+  for(const q of tuys){q.t++;if(q.got||!playing||PL.dead)continue;if(Math.hypot(PL.x-q.x,PL.y-10-q.y)<PL.hw+18){q.got=true;runTuy++;if(window.FlixGun)FlixGun.step('tuy');Sfx.unlock();vib(20);popup(q.x,q.y-20,'+1','#ffc20e',22);sparkle(q.x,q.y,14,[TH.C.blue,TH.C.green,TH.C.yellow]);}}
   // shots
   for(const s of shots){s.y+=s.vy;s.x+=s.vx;s.rot+=.35;s.life=(s.life||0)+1;if(s.vy>-10&&!s.big)s.vy-=.6;
     let best=null,bd=150;for(const e of ens){if(e.dead)continue;const dy=s.y-e.y;if(dy<0||dy>420)continue;const dx=Math.abs(e.x-s.x);if(dx<bd){bd=dx;best=e;}}
@@ -267,6 +268,7 @@ function bridgeGaps(){const lim=reachMax(),f=F();
   const step=lim-40*(f.lowg?1.35:1); // rows above the last solid one (clouds, blinking) must leave room for the next solid row
   while(lastSolidY-topGenY>step){const w=snapW(rand(70,86)),y=lastSolidY-step;plats.push(mkPlat(rand(6,GW-w-6),y,w,f.ice?'ice':'n'));lastSolidY=y;}}
 function updateBoss(playing){
+  if(playing&&mode==='level'&&!halfUp&&alt>=LV.alt*.5){halfUp=true;if(window.FlixGun)FlixGun.step('yuk');}
   if(playing&&!boss&&LV.boss&&mode==='level'&&alt>=LV.alt){const B=BOSS[LV.boss];boss={kind:LV.boss,x:GW/2,y:camY-220,hp:bossKeep[LV.n]||B.hp,max:B.hp,t:0,dead:false,flash:0,vy:0,rot:0,vis:true,a:1};
     $('#bossBar').hidden=false;$('#bossF').style.width=(boss.hp/boss.max*100)+'%';$('#bossN').textContent=t('b_'+LV.boss);toast(t('b_'+LV.boss)+'!');Sfx.boss();shake=8;PL.shield=1;}
   if(!boss)return;
@@ -301,7 +303,7 @@ function fillOver(coinGain,tuyGain){const sc=score();$('#oScore').textContent=sc
 let lastGain={c:0,t:0};
 function settle(won){
   const sc=score();let tuyGain=runTuy,coinGain=runCoins;
-  if(won){const first=save.done<LV.n;tuyGain+=first?levelReward(LV.n):3;coinGain+=60+LV.n*10;if(first){save.done=LV.n;}}
+  if(won){const first=save.done<LV.n;tuyGain+=first?levelReward(LV.n):3;coinGain+=60+LV.n*10;if(first){save.done=LV.n;}if(window.FlixGun)FlixGun.step('bolum');}if(window.FlixGun)FlixGun.round();
   save.coins+=coinGain;save.tuy+=tuyGain;save.runs++;
   if(mode==='endless'){if(sc>save.bestEndless)save.bestEndless=sc;}else if(sc>save.best)save.best=sc;
   persist();lastGain={c:coinGain,t:tuyGain};lastWon=won;runSettled=true;fillOver(coinGain,tuyGain);
@@ -470,7 +472,7 @@ $('#howB').onclick=()=>openHow(null);
 $('#howOk').onclick=()=>{const cb=howCb;howCb=null;if(cb)cb();else show('#menu');};
 // levels
 function tryUnlock(n,then){const cost=levelCost(n);
-  if(save.tuy<cost){Sfx.deny();return confirmBox(t('level')+' '+n,t('need',{a:cost,c:t('tuy'),h:save.tuy})+'<br><small>'+t('tuyNote')+'</small>',null);}
+  if(save.tuy<cost){Sfx.deny();return needBox(t('level')+' '+n,t('need',{a:cost,c:t('tuy'),h:save.tuy})+'<br><small>'+t('tuyNote')+'</small>');}
   confirmBox(t('level')+' '+n+' · '+lvName(n),t('spendQ',{a:cost,c:t('tuy')}),()=>{save.tuy-=cost;save.open=Math.max(save.open,n);persist();Sfx.unlock();wallet();then&&then();});}
 function renderLevels(){wallet();const g=$('#lvGrid');g.innerHTML='';
   for(const L of LEVELS){const n=L.n;
@@ -544,8 +546,10 @@ function buyIAP(id,label,price){
     ()=>confirmBox(label,t('buyFail'),null));return;}
   confirmBox(label,`<div class="mprice iap">${price}</div><small>${t('testBuy')}</small>`,()=>grantIAP(id));
 }
+// too little: say what is missing, and one tap leads to the packs (no hunting through tabs)
+function needBox(title,body){confirmBox(title,body,storeReady()?()=>{shopTab='pack';$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='pack'));openShop();}:null);$('#mOk').textContent=t('shop');}
 function spend(cur,amt,label,ok){const have=cur==='tuy'?save.tuy:save.coins,cn=t(cur==='tuy'?'tuy':'coin');
-  if(have<amt){Sfx.deny();return confirmBox(label,t('need',{a:amt,c:cn,h:have}),null);}
+  if(have<amt){Sfx.deny();return needBox(label,t('need',{a:amt,c:cn,h:have}));}
   confirmBox(label,`<div class="mprice">${amt} <canvas class="ic ic-${cur==='tuy'?'tuy':'coin'}" width="44" height="44"></canvas></div>`+t('spendQ',{a:amt,c:cn}),()=>{if(cur==='tuy')save.tuy-=amt;else save.coins-=amt;ok();persist();wallet();renderShop();Sfx.unlock();});}
 function previewInto(c,themeId,skin){
   const T=buildTheme(themeId);T.setLevel(LV,GW,GH);const x=c.getContext('2d'),w=c.width,h=c.height,kk=w/GW*1.6;x.imageSmoothingEnabled=!T.pix;
@@ -619,6 +623,11 @@ function renderShop(){
   }
   drawIcons();
 }
+// ---------- FLIX gün: first steps, welcome back, a small gift a day, seasonal look (flix-gun.js)
+if(window.FlixGun)FlixGun.start({root:'#app',menu:()=>state==='menu'&&!$('#menu').hidden&&$('#modal').hidden,probe:'#playB',at:['#menu .acts','afterbegin'],pill:'margin:0 auto 6px',snow:'#menu',firstTop:'21%',
+  lang:()=>save.lang,old:()=>save.runs>0||save.done>0,ic:'🪙',first:300,back:400,days:[50,75,100,125,150,175,250],give:n=>{save.coins+=n;persist();wallet();},sound:k=>k==='win'?Sfx.best():Sfx.unlock(),
+  look:{ink:'#0b2a5c',bg:'#f7f0dd',accInk:'#0b2a5c',font:'Baloo,sans-serif',disp:"Lucky,Baloo,'PingFang SC',sans-serif",canvas:"Lucky,'PingFang SC','Noto Sans CJK SC',sans-serif"},
+  steps:[{id:'yuk',n:1,t:{tr: 'Kulenin yarısına çık', en: 'Climb halfway up', fr: 'Grimpe jusqu’à mi-hauteur', de: 'Schaff den halben Turm', es: 'Sube hasta la mitad', ar: 'اصعد إلى منتصف البرج', zh: '爬到塔的一半'}},{id:'bolum',n:1,t:{tr: 'Bir bölümü bitir', en: 'Finish a level', fr: 'Termine un niveau', de: 'Schaff ein Level', es: 'Termina un nivel', ar: 'أكمل مرحلة', zh: '完成一关'}},{id:'tuy',n:10,t:{tr: '10 Flix tüyü topla', en: 'Collect 10 Flix feathers', fr: 'Ramasse 10 plumes Flix', de: 'Sammle 10 Flix-Federn', es: 'Recoge 10 plumas Flix', ar: 'اجمع 10 ريشات Flix', zh: '收集 10 根 Flix 羽毛'}}]});
 // ---------- boot
 FlixLegal.init({game:'ziplama',name:'Flix Jump',version:VERSION,oss:['Nova Hop (ISC, Nikhil Rana)','Baloo 2, Luckiest Guy, Press Start 2P, Cinzel Decorative (SIL OFL)'],
   beforeOpen:()=>{if(state==='play')pauseGame();}});

@@ -1,0 +1,121 @@
+{
+ "tr": {},
+ "cut": {
+  "en | genis 6: ⭐ Your first steps 0/3": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "01-ilk-max",
+   "02-adimlar-max"
+  ],
+  "en | genis 6: Endless": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "05-gunun-hediyesi-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "05-gunun-hediyesi-max",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "en | genis 6: ⭐ Your first steps 3/3": [
+   "04-uc-adim-se",
+   "04-uc-adim-max"
+  ],
+  "en | genis 6: ❄️ Snow days until February 15": [
+   "05-gunun-hediyesi-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "05-gunun-hediyesi-max",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "en | genis 6: 🌸 Blossom days until May 10": [
+   "12-eski-oyuncu-se",
+   "12-eski-oyuncu-max"
+  ],
+  "en | genis 6: 🫧 Sea days until August 10": [
+   "13-yaz-se",
+   "13-yaz-max"
+  ],
+  "en | genis 6: 🏮 Lantern days until November 5": [
+   "13-sonbahar-se",
+   "13-sonbahar-max"
+  ],
+  "fr | genis 6: ⭐ Tes premiers pas 0/3": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "01-ilk-max",
+   "02-adimlar-max"
+  ],
+  "fr | genis 6: Infini": [
+   "01-ilk-se",
+   "02-adimlar-se",
+   "04-uc-adim-se",
+   "05-gunun-hediyesi-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "01-ilk-max",
+   "02-adimlar-max",
+   "04-uc-adim-max",
+   "05-gunun-hediyesi-max",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "fr | genis 6: ⭐ Tes premiers pas 3/3": [
+   "04-uc-adim-se",
+   "04-uc-adim-max"
+  ],
+  "fr | genis 6: ❄️ Fête de la neige jusqu'au 15 février": [
+   "05-gunun-hediyesi-se",
+   "06-donem-se",
+   "07-donem-pencere-se",
+   "05-gunun-hediyesi-max",
+   "06-donem-max",
+   "07-donem-pencere-max"
+  ],
+  "fr | genis 6: 🌸 Fête des fleurs jusqu'au 10 mai": [
+   "12-eski-oyuncu-se",
+   "12-eski-oyuncu-max"
+  ],
+  "fr | genis 6: 🫧 Fête de la mer jusqu'au 10 août": [
+   "13-yaz-se",
+   "13-yaz-max"
+  ],
+  "fr | genis 6: 🏮 Fête des lanternes jusqu'au 5 novembre": [
+   "13-sonbahar-se",
+   "13-sonbahar-max"
+  ]
+ },
+ "miss": {},
+ "err": {},
+ "adim": [
+  "ok yeni en se",
+  "ok donen en se",
+  "ok eski en se",
+  "ok donemler en se",
+  "ok kart en se",
+  "ok yetmez en se",
+  "ok yeni en max",
+  "ok donen en max",
+  "ok eski en max",
+  "ok donemler en max",
+  "ok kart en max",
+  "ok yetmez en max",
+  "ok yeni fr se",
+  "ok donen fr se",
+  "ok eski fr se",
+  "ok donemler fr se",
+  "ok kart fr se",
+  "ok yetmez fr se",
+  "ok yeni fr max",
+  "ok donen fr max",
+  "ok eski fr max",
+  "ok donemler fr max",
+  "ok kart fr max",
+  "ok yetmez fr max"
+ ]
+}

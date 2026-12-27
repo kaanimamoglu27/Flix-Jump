@@ -1,0 +1,24 @@
+ok yeni de se
+ok donen de se
+ok eski de se
+ok donemler de se
+ok kart de se
+ok yetmez de se
+ok yeni de max
+ok donen de max
+ok eski de max
+ok donemler de max
+   metin de donem | Ich habe Level 14 in Flix Jump geschafft: Geisterstufen. Schaffst du das auch?
+ok kart de max
+ok yetmez de max
+== err 0
+== tr 0
+== cut 7
+   de | genis 6: ⭐ Deine ersten Schritte 0/3 ['01-ilk-se', '02-adimlar-se', '01-ilk-max', '02-adimlar-max']
+   de | genis 6: Endlos ['01-ilk-se', '02-adimlar-se', '04-uc-adim-se', '05-gunun-hediyesi-se', '06-donem-se', '07-donem-pencere-se', '01-ilk-max', '02-adimlar-max', '04-uc-adim-max', '05-gunun-hediyesi-max', '06-donem-max', '07-donem-pencere-max']
+   de | genis 6: ⭐ Deine ersten Schritte 3/3 ['04-uc-adim-se', '04-uc-adim-max']
+   de | genis 6: ❄️ Schneefest bis 15. Februar ['05-gunun-hediyesi-se', '06-donem-se', '07-donem-pencere-se', '05-gunun-hediyesi-max', '06-donem-max', '07-donem-pencere-max']
+   de | genis 6: 🌸 Blütenfest bis 10. Mai ['12-eski-oyuncu-se', '12-eski-oyuncu-max']
+   de | genis 6: 🫧 Meerfest bis 10. August ['13-yaz-se', '13-yaz-max']
+   de | genis 6: 🏮 Laternenfest bis 5. November ['13-sonbahar-se', '13-sonbahar-max']
+== miss 0

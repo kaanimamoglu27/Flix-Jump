@@ -84,8 +84,8 @@ PASS night 10h (new player): pets still reasonably happy [{'n': 'Boncuk', 'st': 
 PASS night 10h (new player): welcome shows real time: ['Tekrar hoş geldin! Sen yokken 10 sa 0 dk geçti. Herkes iyi görünüyor.']
 PASS night 10h (new player): no runaway message
 PASS night-new player: no console errors []
-PASS night 10h (veteran): nobody wandered off [{'n': 'Boncuk', 'st': 'walk', 'h': 51, 'hp': 73, 'neg': 0}, {'n': 'Fındık', 'st': 'walk', 'h': 53, 'hp': 85, 'neg': 0}]
-PASS night 10h (veteran): pets still reasonably happy [{'n': 'Boncuk', 'st': 'walk', 'h': 51, 'hp': 73, 'neg': 0}, {'n': 'Fındık', 'st': 'walk', 'h': 53, 'hp': 85, 'neg': 0}]
+PASS night 10h (veteran): nobody wandered off [{'n': 'Boncuk', 'st': 'idle', 'h': 51, 'hp': 73, 'neg': 0}, {'n': 'Fındık', 'st': 'walk', 'h': 53, 'hp': 85, 'neg': 0}]
+PASS night 10h (veteran): pets still reasonably happy [{'n': 'Boncuk', 'st': 'idle', 'h': 51, 'hp': 73, 'neg': 0}, {'n': 'Fındık', 'st': 'walk', 'h': 53, 'hp': 85, 'neg': 0}]
 PASS night 10h (veteran): welcome shows real time: ['Tekrar hoş geldin! Sen yokken 10 sa 0 dk geçti. Herkes iyi görünüyor.']
 PASS night 10h (veteran): no runaway message
 PASS night-veteran: no console errors []
@@ -142,8 +142,8 @@ PASS search: 4 tries (BAL.SEARCH_TRIES) got 4
 PASS search: a wrong spot uses one try
 PASS search: Vazgeç closes it
 PASS search: reopening keeps the hiding spot and tries (no reroll)
-FAIL search: hiding spot survives closing the app
-FAIL search: found pet comes home
+PASS search: hiding spot survives closing the app
+PASS search: found pet comes home
 PASS search: done
 PASS search-375x667: no console errors []
 PASS search 393x852: opens on a real touch and stays open
@@ -165,7 +165,7 @@ PASS result shows the budget is used up
 PASS kick: no console errors []
 == petspam
 PASS pet spam: 600 taps in one burst count 1 cuddle(s)
-PASS pet spam: coins from the burst 1
+PASS pet spam: coins from the burst 0
 PASS pet spam: cuddles past the hourly limit do not count for tasks
 PASS petspam: no console errors []
 == native
@@ -222,18 +222,18 @@ PASS level 1 with no pet: shelter button works
 PASS level 1 with no pet: free first-pet adoption
 PASS empty-house: no console errors []
 == notif
-   plan: [('Dec 27', 20, 'Fındık biraz acıktı'), ('Dec 27', 20, 'Boncuk biraz acıktı')]
+   plan: [('Dec 27', 20, 'Fındık biraz acıktı'), ('Dec 28', 8, 'Boncuk biraz acıktı')]
 PASS reminders: none in quiet hours 21:00-08:00
-PASS reminders: at most 2 a day {'Sun Dec 27 2026': 2}
+PASS reminders: at most 2 a day {'Sun Dec 27 2026': 1, 'Mon Dec 28 2026': 1}
 PASS reminders: no guilt wording
 PASS reminders: no wandering forecast (nothing to warn)
 PASS notif: no console errors []
 == notif-native
-PASS notif: reminders scheduled while the game is open (after start) [{'k': 'x'}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699995}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699996}]
+PASS notif: reminders scheduled while the game is open (after start) [{'k': 'x'}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699993}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699995}]
 PASS notif: while open, none sooner than 20 minutes
 PASS notif: start does not cancel the reminders
-PASS notif: going to the background schedules at once (quick) [{'k': 's', 'n': 2, 'quick': True, 'min': 2699996}]
-PASS notif: coming back renews them instead of cancelling [{'k': 'x'}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699998}]
+PASS notif: going to the background schedules at once (quick) [{'k': 's', 'n': 2, 'quick': True, 'min': 2699997}]
+PASS notif: coming back renews them instead of cancelling [{'k': 'x'}, {'k': 's', 'n': 2, 'quick': False, 'min': 2699997}]
 PASS notif: permission turned off in the phone settings -> Settings switch shows off
 PASS notif-native: no console errors []
 == balance
@@ -249,7 +249,7 @@ PASS gem wallpaper: first tap only asks "Emin misin?"
 PASS gem wallpaper: second tap buys it
 PASS neighbour gift: 2 new album stickers for 2 x 60 coins
 PASS neighbour gift: no third gift today
-PASS sinks are in the save: {'w': {'salon': 's4', 'cati': 'c0'}, 'ws': ['s1', 's4'], 'spa': 29527.214844999726, 'gd': {'d': 20, 'n': 2}}
+PASS sinks are in the save: {'w': {'salon': 's4', 'cati': 'c0'}, 'ws': ['s1', 's4'], 'spa': 29527.25816833312, 'gd': {'d': 20, 'n': 2}}
 PASS sinks survive a restart
 PASS balance-sinks: no console errors []
 PASS garden opened at once with 20 gems
@@ -299,7 +299,7 @@ PASS shelter: free refresh rolls new pets and costs nothing
 PASS shelter: next free refresh waits {'t': 'Ücretsiz yenileme: 4 sa 0 dk', 'd': True}
 PASS shelter: no second refresh before the timer
 PASS shelter: refresh time is in the save
-PASS shelter: refresh time restored after a restart (29528.681889999767 / 29528.681889999767)
+PASS shelter: refresh time restored after a restart (29528.76896833311 / 29528.76896833311)
 PASS shelter: timer survives a restart (still waiting 1 min before)
 PASS shelter: free again after BAL.SHELTER_FREE_EVERY
 PASS coins-shelter: no console errors []
@@ -320,13 +320,13 @@ PASS shop: each section shows only its next unlock on one line (['Sonraki: Sv 6 
 PASS shop: every section says what it is for
 PASS shop: no greyed "Sv N" lock cards
 PASS furni-gate: no console errors []
-PASS furni: unhappy cat runs to hide behind the sofa {'s': 'walk', 'f': 'sofa', 'sp': 'hide', 'mc': 'b', 'mb': 'back', 'x': 110, 'y': 110, 'h': 29.214105691666823, 'e': 88.69299884999836, 'a': None}
+PASS furni: unhappy cat runs to hide behind the sofa {'s': 'walk', 'f': 'sofa', 'sp': 'hide', 'mc': 'b', 'mb': 'back', 'x': 40, 'y': 95, 'h': 29.204371061458524, 'e': 88.68072034999801, 'a': None}
 PASS furni: cat is hiding (state hide)
 PASS furni: status line says it hid behind the sofa: 'Boncuk mutsuz, koltuğun arkasına saklandı · Fındık uyuyor'
 PASS furni: panel hint tells what to do
 PASS furni: a pet behind the sofa can be tapped (selected)
 PASS furni: one cuddle only softens it
-PASS furni: second cuddle -> made up, happier {'s': 'fur', 'f': None, 'sp': None, 'mc': None, 'mb': 'back', 'x': 60, 'y': 109, 'h': 65.19795305937525, 'e': 88.67887998333033, 'a': 'hug'}
+PASS furni: second cuddle -> made up, happier {'s': 'fur', 'f': None, 'sp': None, 'mc': None, 'mb': 'back', 'x': 60, 'y': 109, 'h': 65.1881754614586, 'e': 88.66656529999662, 'a': 'hug'}
 PASS furni: "barıştınız" toast
 PASS furni: no new sulk right after making up
 PASS furni: energetic dog does not sulk at happiness 50
@@ -347,7 +347,7 @@ PASS mood: a treat makes up with the fish
 PASS furni-moods: no console errors []
 PASS furni-catchup-3: no console errors []
 PASS furni-catchup-3: no console errors []
-PASS furni: catch-up numbers identical with furniture or plain decor [['idle', 820, 493, 908, '', 90, 104], ['idle', 844, 570, 875, '', 90, 104]] / [['idle', 820, 493, 908, 'sofa', 21, 109], ['idle', 844, 570, 875, 'sofa', 37, 109]]
+PASS furni: catch-up numbers identical with furniture or plain decor [['idle', 820, 492, 908, '', 90, 104], ['idle', 844, 570, 875, '', 90, 104]] / [['idle', 820, 492, 908, '', 90, 104], ['idle', 844, 570, 875, 'sofa', 37, 109]]
 PASS furni: nobody wandered off
 PASS furni: no missing translations (en) []
 PASS furni-i18n-en: no console errors []
@@ -367,25 +367,25 @@ PASS level 3 opens Mama Yağmuru only
 PASS unlock table: L3/L7/L15 list the new games next to the old unlocks [['Dost spası', 'Balık', 'Akvaryum kalesi', 'Saksı çiçeği', 'Duvar kâğıdı: Nane yeşili', 'Mama Yağmuru'], ['Tavşan', 'Televizyon', 'Duvar kâğıdı: Şeker pembe', 'Saklambaç'], ['Kuş aynası', 'Yıldız lambaları', 'Duvar kâğıdı: Uzay', 'Numara Zamanı']]
 PASS three new achievements
 PASS mg-locks: no console errors []
-PASS treat: a slow (300 ms) honest player scores (12)
-PASS treat: coins paid (8) within the round cap, counted in the shared daily budget
-PASS treat: record saved ({'treat': 12, 'hide': 0, 'trick': 0})
+PASS treat: a slow (300 ms) honest player scores (15)
+PASS treat: coins paid (11) within the round cap, counted in the shared daily budget
+PASS treat: record saved ({'treat': 15, 'hide': 0, 'trick': 0})
 PASS treat: the pet that played gained bond
-PASS treat: mashing scores less than honest play (mash 21, honest best 24)
+PASS treat: mashing scores less than honest play (mash 14, honest best 26)
 PASS treat: budget 145/150 -> only 5 coins, and the hint says so
 PASS mg-treat: no console errors []
 PASS hide: a slow (300 ms) honest player scores (15)
 PASS hide: coins paid (15) within the round cap, counted in the shared daily budget
 PASS hide: record saved ({'treat': 0, 'hide': 15, 'trick': 0})
 PASS hide: the pet that played gained bond
-PASS hide: mashing scores less than honest play (mash 2, honest best 15)
+PASS hide: mashing scores less than honest play (mash 4, honest best 15)
 PASS hide: budget 145/150 -> only 5 coins, and the hint says so
 PASS mg-hide: no console errors []
 PASS trick: a slow (300 ms) honest player scores (21)
 PASS trick: coins paid (13) within the round cap, counted in the shared daily budget
 PASS trick: record saved ({'treat': 0, 'hide': 0, 'trick': 21})
 PASS trick: the pet that played gained bond
-PASS trick: mashing scores less than honest play (mash 5, honest best 21)
+PASS trick: mashing scores less than honest play (mash 11, honest best 21)
 PASS trick: budget 145/150 -> only 5 coins, and the hint says so
 PASS mg-trick: no console errors []
 PASS bond from mini-games only for 3 rounds a day per pet [2, 4, 6, 6, 6]
@@ -409,9 +409,7 @@ PASS mg-i18n-de: no console errors []
 PASS i18n es: no untranslated text in the pet games []
 PASS mg-i18n-es: no console errors []
 
-340 passed, 5 failed
+342 passed, 3 failed
   FAIL sleepclose crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/elif_s1.json'
   FAIL careclose crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/zeynep_d1.json'
   FAIL bowl crashed: [Errno 2] No such file or directory: '/home/claude/feedback/states/bowl_closed.json'
-  FAIL search: hiding spot survives closing the app
-  FAIL search: found pet comes home

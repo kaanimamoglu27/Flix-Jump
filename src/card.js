@@ -40,7 +40,7 @@ function drawCard(){
   const L=$('#menuLogo');let lx=56;x.imageSmoothingEnabled=true;if(L&&L.naturalWidth){const lh=150,lw=lh*L.naturalWidth/L.naturalHeight;x.drawImage(L,lx,1164,lw,lh);lx+=lw+28;}
   x.textAlign='left';x.font="86px Lucky,sans-serif";x.lineJoin='round';x.lineWidth=16;x.strokeStyle=ink;x.strokeText('JUMP',lx,1238);x.fillStyle='#ffc20e';x.fillText('JUMP',lx,1238);
   x.fillStyle=ink;fit(t('cardStores'),ui,38,W-56-lx,'800');x.fillText(t('cardStores'),lx,1300);
-  if(window.FlixGun)FlixGun.seal(x,962,128,94);
+  if(window.FlixGun)FlixGun.seal(x,966,1238,88);
   return c;
 }
 function shareB(){const b=$('#shareB');b.hidden=!canCard();b.disabled=false;b.querySelector('span').textContent=t('dare');}

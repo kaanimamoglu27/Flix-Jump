@@ -35,6 +35,7 @@ class Game:
         s.page = s.ctx.new_page(); s.errs = []; s.page.on('pageerror', lambda e: s.errs.append(str(e)[:300]))
         if native: s.page.add_init_script(native)
         if save: s.page.add_init_script("if(!localStorage.flixJump1)localStorage.flixJump1=%s" % json.dumps(json.dumps(save)))
+        if save: s.page.add_init_script("if(!localStorage.flix_gun_v1){const d=new Date();localStorage.flix_gun_v1=JSON.stringify({old:1,st:{},rounds:5,last:Date.now(),day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()})}")  # today's gift is taken: its window is tested in the season tour
         s.page.goto(BASE + url); s.cdp = s.ctx.new_cdp_session(s.page); s.w(3200)
     def w(s, ms): s.page.wait_for_timeout(ms)
     def ev(s, js, *a): return s.page.evaluate(js, *a)

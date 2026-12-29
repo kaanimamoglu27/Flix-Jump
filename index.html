@@ -3405,7 +3405,7 @@ tsBody.onclick=e=>{const a=e.target.closest('[data-ta]');
   if(x==='send'){sendCard(TS.cv,TS.msg,b);return;}
   if(x==='goal'){const k=TS.res,g=testGoal(k);closeM('mTest');closeM('mGames');if(g.go==='exotic'){openAdopt('exotic');A.kind=k;A.cands=exoCands(k);A.pick=0;A.step=1;renderAdopt();}else openAdopt();}};
 // Flix asks once, in a later visit, never during the tutorial or while a pet needs help
-function testInvite(){const t=testSave();if(S.tut<99||S.level<2||t.r||t.ask||S.pets.some(p=>p.sick||!alive(p)))return;t.ask=1;
+function testInvite(){const t=testSave();if(S.tut<99||S.level<2||t.r||t.ask||S.pets.some(p=>p.sick||!alive(p)))return;t.ask=1;save(); // saved at once: an app closed abruptly must not ask again
   say('Aklıma takıldı: sen bir dost olsaydın hangisi olurdun? 6 soruda bulalım mı?',{choices:[{l:'Testi çöz',fn:()=>openTest()},{l:'Şimdi değil'}]});}
 
 // ================= TUTORIAL =================

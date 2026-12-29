@@ -945,6 +945,8 @@ Aklıma takıldı: sen bir dost olsaydın hangisi olurdun? 6 soruda bulalım mı
 Yeter || Enough || يكفي || Suffit || Reicht || Alcanza
 +% yazısı, aynı paraya en küçük pakete göre ne kadar fazla aldığını gösterir. || The % shows how much more you get for the same money than with the smallest pack. || توضح النسبة % كم تحصل أكثر مقابل المال نفسه مقارنة بأصغر حزمة. || Le % indique combien tu reçois en plus pour le même prix par rapport au plus petit pack. || Die % zeigen, wie viel mehr du fürs gleiche Geld bekommst als beim kleinsten Paket. || El % indica cuánto más recibes por el mismo dinero que con el pack más pequeño.
 Paty'yi mağazada puanla || Rate Paty in the store || قيّم Paty في المتجر || Noter Paty dans la boutique || Paty im Store bewerten || Valorar Paty en la tienda
+Seni yeniden görmek çok güzel! Kilere 10 mama koydum, dostlarını hemen doyurabilirsin. || So good to see you again! I put 10 food in the pantry, so you can feed your pets right away. || سعيد برؤيتك من جديد! وضعت 10 وجبات في المخزن، ويمكنك إطعام أصدقائك الآن. || Quel plaisir de te revoir ! J'ai mis 10 repas dans le garde-manger, tu peux nourrir tes compagnons tout de suite. || Schön, dich wiederzusehen! Ich habe 10 Futter in die Vorratskammer gestellt, du kannst deine Tiere gleich füttern. || ¡Qué alegría verte de nuevo! Puse 10 raciones en la despensa, ya puedes alimentar a tus mascotas.
+
 [patterns]
 # 1.1
 (.+) için ([\d.]+) elmas daha gerek\. || You need {2|one=$2 more gem|other=$2 more gems} for: $1. || تحتاج إلى $2 من الجواهر الإضافية من أجل: $1. || Il te manque {2|one=$2 gemme|other=$2 gemmes} pour : $1. || Dir {2|one=fehlt noch $2 Edelstein|other=fehlen noch $2 Edelsteine} für: $1. || Te {2|one=falta $2 gema|other=faltan $2 gemas} para: $1.

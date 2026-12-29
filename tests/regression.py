@@ -189,6 +189,10 @@ def t_days(b):
     bad_news = any('özledi' in l or 'dolaşmaya çıktı' in l for l in lines)  # time away alone only leaves needs (floor), not bad news
     ok(not (bad_news and any('Yeni bir gün' in l for l in lines)), '3 days: no "Yeni bir gün" celebration with bad news')
     g.close('days-unwarned')
+    # 8 days away: a fixed gift of 10 food, once, said in the welcome; 3 days bring none
+    g = Game(b, save([pet('cat', 'Boncuk')], hour=18, away_h=192, veteran=True, food=0)); f0 = g.ev("()=>__paty.S.food"); g.start(800); lines = g.all_lines()
+    ok(f0 == 10 and sum('Kilere 10 mama' in l for l in lines) == 1, '8 days: 10 food in the pantry, said once (%s) %s' % (f0, [l[:60] for l in lines]))
+    ok(not any('mama' in l.lower() and 'bitti' in l for l in lines), '8 days: not told that food is out'); g.close('days-gift')
     # warned before (in game), 3 days away: at most one pet wanders off (never the only one at home), message order: bad first
     pets = [pet('cat', 'Boncuk', warnSeen=True), pet('dog', 'Fındık', warnSeen=True)]
     g = Game(b, save(pets, hour=18, away_h=60, veteran=True, food=0))

@@ -376,6 +376,8 @@ const BAL={
   REVIEW_DAYS:3,REVIEW_MAX:3,REVIEW_GAP_DAYS:120, // the store's rating window, see askReview()
   CATCHUP_STEP:5,           // offline simulation step
   CATCHUP_SIM_MAX:72*60,    // the longest absence simulated step by step; a longer one only moves the clock (pets keep their state)
+  LONG_AWAY:7*24*60,        // minutes away after which the welcome also brings food
+  LONG_AWAY_FOOD:10,
   OFFLINE_COINS_MAX:60,     // the most passive coins one absence can bring (also caps device clock jumps)
   SLEEP_HUNGER:.08,AWAKE_HUNGER:.2, // hunger lost per minute asleep / awake
   SLEEP_CLEAN:.4,           // sleeping pets get dirty this much slower
@@ -3123,6 +3125,8 @@ function welcomeMsgs(away,ev,sat){
   const needy=S.pets.filter(p=>alive(p)&&!warn.includes(p)&&(p.hunger<35||p.happy<35||p.clean<30||p.sick));
   const bad=gone.length||warn.length;
   out.push({text:tr(`Tekrar hoş geldin! Sen yokken ${fmtAway(away)} geçti.`)+(bad||needy.length||S.pets.some(p=>p.state==='lost')?'':' '+tr('Herkes iyi görünüyor.')),raw:true});
+  // a week or more away: a fixed gift that helps with the first thing to do (the bowls), said plainly, once per absence
+  if(away>=BAL.LONG_AWAY){S.food+=BAL.LONG_AWAY_FOOD;out.push({text:'Seni yeniden görmek çok güzel! Kilere 10 mama koydum, dostlarını hemen doyurabilirsin.'});}
   gone.forEach(e=>out.push({text:e.k==='shelter'?`${nm(e)} için bakımevinden yardım istedim, orada iyi bakılıyor. Panelden ücretsiz geri getirebilirsin.`:
     `${nm(e)} dolaşmaya çıktı! Merak etme, birlikte bulacağız: panelde "Mahallede ara"ya bas. Bulamazsak komşular onu yarın getirir.`,urgent:false}));
   warn.forEach(p=>out.push({text:`${p.name} seni çok özledi ve biraz üzgün. Ona mama koyup biraz sevgi verelim mi?`,onShow:()=>{p.warnSeen=true;}}));

@@ -2,11 +2,11 @@
 name: Paty 1.1 test
 on:
   push:
-    branches: ['paty-1.1-test']
+    branches: ['paty-sonraki-test']
 permissions:
   contents: write
 concurrency:
-  group: paty-1.1-test
+  group: paty-sonraki-test
   cancel-in-progress: true
 jobs:
   yeni:

@@ -1,0 +1,9 @@
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 4DAAD1E4-DEDF-4700-BB2D-26F0ADD1BC47 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/sim-1.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 4DAAD1E4-DEDF-4700-BB2D-26F0ADD1BC47 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/sim-2.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 4DAAD1E4-DEDF-4700-BB2D-26F0ADD1BC47 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/sim-3.png

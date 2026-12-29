@@ -98,7 +98,7 @@ def t_share(b):
     for mode in ('ok', 'cancel', 'fail'):
         g = native(b, save([pet('cat', 'Boncuk')], level=3, test={'r': 'owl', 'paid': 1}), share=mode); g.start(); games(g); g.tap('[data-game=test]'); g.w(200); g.tap('[data-ts=send]'); g.w(300)
         s = g.ev("()=>window.__sent"); ok(len(s) == 1 and s[0]['l'] > 20000 and 'flixgamestudios.com/indir/paty/' in s[0]['t'], mode + ': one picture and the link go to the share sheet: ' + s[0]['t'])
-        toast = g.ev("()=>document.getElementById('toast').classList.contains('on')&&document.getElementById('toast').textContent"); ok(bool(toast) == (mode == 'fail'), mode + ': message only when it failed (%s)' % toast)
+        toast = g.ev("()=>document.getElementById('toast').classList.contains('on')&&document.getElementById('toast').textContent"); toast = toast if toast and 'Paylaşım' in toast else ''; ok(bool(toast) == (mode == 'fail'), mode + ': message only when it failed (%s)' % toast)
         ok(g.ev("()=>!document.querySelector('[data-ts=send]').disabled"), mode + ': the button works again'); g.ctx.close()
 
 

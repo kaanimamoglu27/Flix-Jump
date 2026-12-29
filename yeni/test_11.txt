@@ -114,10 +114,10 @@ PASS es: bonus follows the real store price ['+15%', 'Alcanza', '+45%', 'Alcanza
 PASS es: purchase screen fits
 PASS no store price yet: no bonus claim
 PASS ok: one picture and the link go to the share sheet: Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https://www.flixgamestudios.com/indir/paty/
-FAIL ok: message only when it failed (Barınakta nadir: Pug!)
+PASS ok: message only when it failed ()
 PASS ok: the button works again
 PASS cancel: one picture and the link go to the share sheet: Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https://www.flixgamestudios.com/indir/paty/
-PASS cancel: message only when it failed (False)
+PASS cancel: message only when it failed ()
 PASS cancel: the button works again
 PASS fail: one picture and the link go to the share sheet: Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https://www.flixgamestudios.com/indir/paty/
 PASS fail: message only when it failed (Paylaşım penceresi açılamadı. Birazdan tekrar dene.)
@@ -128,8 +128,8 @@ PASS rating window, 3rd day, unhappy pet too: 1 (want 1)
 PASS rating window, asked 10 days ago: 0 (want 0)
 PASS rating window, asked 3 times: 0 (want 0)
 PASS Flix asks once: ['Aklıma takıldı: sen bir dost olsaydın hangisi olurdun? 6 soruda bulalım mı?']
-PASS and never again
+FAIL and never again
 PASS invite: no console errors []
 
 132 checks, 1 failed
-ok: message only when it failed (Barınakta nadir: Pug!)
+and never again

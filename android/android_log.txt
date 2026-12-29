@@ -1,0 +1,54 @@
+12-29 11:07:42.320  2442  2442 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 11:07:42.334  2442  2442 I AndroidRuntime: Using default boot image
+12-29 11:07:42.335  2442  2442 I AndroidRuntime: Leaving lock profiling enabled
+12-29 11:07:42.852  2442  2442 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-29 11:07:43.284  2442  2442 I AndroidRuntime: VM exiting with result code 0.
+12-29 11:07:47.187  2494  2494 D Capacitor: Starting BridgeActivity
+12-29 11:07:47.292  2494  2494 D Capacitor: Registering plugin instance: CapacitorCookies
+12-29 11:07:47.298  2494  2494 D Capacitor: Registering plugin instance: WebView
+12-29 11:07:47.303  2494  2494 D Capacitor: Registering plugin instance: CapacitorHttp
+12-29 11:07:47.314  2494  2494 D Capacitor: Registering plugin instance: SystemBars
+12-29 11:07:47.318  2494  2494 D Capacitor: Registering plugin instance: AdMob
+12-29 11:07:47.396  2494  2494 D Capacitor: Registering plugin instance: InAppReview
+12-29 11:07:47.402  2494  2494 D Capacitor: Registering plugin instance: Browser
+12-29 11:07:47.407  2494  2494 D Capacitor: Registering plugin instance: Filesystem
+12-29 11:07:47.418  2494  2494 D Capacitor: Registering plugin instance: Haptics
+12-29 11:07:47.424  2494  2494 D Capacitor: Registering plugin instance: LocalNotifications
+12-29 11:07:47.445  2494  2494 D Capacitor: Registering plugin instance: Share
+12-29 11:07:47.461  2494  2494 D Capacitor: Registering plugin instance: StatusBar
+12-29 11:07:47.683  2494  2494 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarOverlayChanged
+12-29 11:07:47.683  2494  2494 D Capacitor/StatusBarPlugin: No listeners found for event statusBarOverlayChanged
+12-29 11:07:47.690  2494  2494 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarOverlayChanged
+12-29 11:07:47.697  2494  2494 D Capacitor/StatusBarPlugin: No listeners found for event statusBarOverlayChanged
+12-29 11:07:47.893  2494  2494 D Capacitor/LN: LocalNotification received: null
+12-29 11:07:47.897  2494  2494 D Capacitor/LN: Activity started without notification attached
+12-29 11:07:47.942  2494  2494 D Capacitor: App started
+12-29 11:07:48.028  2494  2494 D Capacitor: App resumed
+12-29 11:07:49.102  2494  2494 I Capacitor/Console: File:  - Line 2883 - Msg: onscript loading complete
+12-29 11:07:49.203  2494  2494 I Capacitor/Console: File:  - Line 5978 - Msg: Create CdvPurchase...
+12-29 11:07:50.279  2494  2494 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-29 11:07:50.337  2494  2494 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97111233, pluginId: StatusBar, methodName: hide
+12-29 11:07:50.340  2494  2494 V Capacitor: callback: 97111233, pluginId: StatusBar, methodName: hide, methodData: {}
+12-29 11:07:50.374  2494  2494 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarVisibilityChanged
+12-29 11:07:50.374  2494  2494 D Capacitor/StatusBarPlugin: No listeners found for event statusBarVisibilityChanged
+12-29 11:07:50.399  2494  2494 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-29 11:07:50.893  2494  2494 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-29 11:07:50.893  2494  2494 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97111234, pluginId: LocalNotifications, methodName: removeAllDeliveredNotifications
+12-29 11:07:50.893  2494  2494 V Capacitor: callback: 97111234, pluginId: LocalNotifications, methodName: removeAllDeliveredNotifications, methodData: {}
+12-29 11:07:51.213  2494  2494 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+12-29 11:07:53.421  2494  2494 V Capacitor/Plugin: To native (Cordova plugin): callbackId: InAppBillingPlugin583957728, service: InAppBillingPlugin, action: setListener, actionArgs: []
+12-29 11:07:53.425  2494  2494 V Capacitor/Plugin: To native (Cordova plugin): callbackId: InAppBillingPlugin583957729, service: InAppBillingPlugin, action: init, actionArgs: []
+12-29 11:07:54.715  2494  2494 W Capacitor/Console: File: https://localhost/native-bridge.js - Line 82 - Msg: store error [object Object]
+12-29 11:07:57.766  2494  2494 I Capacitor/Console: File: https://localhost/ - Line 3 - Msg: TEST #bStart true
+12-29 11:08:00.770  2494  2494 I Capacitor/Console: File: https://localhost/ - Line 3 - Msg: TEST #bKick true
+12-29 11:08:02.738  2494  2494 I Capacitor/Console: File: https://localhost/ - Line 3 - Msg: TEST [data-game=test] true
+12-29 11:08:06.800  2494  2494 I Capacitor/Console: File: https://localhost/ - Line 3 - Msg: TEST [data-ts=send] true
+12-29 11:08:07.136  2494  2494 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-29 11:08:07.169  2494  2494 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97111235, pluginId: Filesystem, methodName: writeFile
+12-29 11:08:07.222  2494  2494 V Capacitor: callback: 97111235, pluginId: Filesystem, methodName: writeFile, methodData: {"path":"paty-kart.png","data":"iVBORw0KGgoAAAANSUhEUgAABDgAAAVGCAYAAAB7TwuKAAAAAXNSR0IArs4c6QAAIABJREFUeF7s3XvcZXddH\/rfzGSSmYRcSAgZhjCBBAaFQqBCC0JRmlq12tRjaa30aFOwnAMHwQoHzom+el
+12-29 11:08:08.161  2494  2494 I Capacitor/Console: File:  - Line 334 - Msg: {"uri":"file:///data/user/0/com.flixtoys.paty/cache/paty-kart.png"}
+12-29 11:08:08.161  2494  2494 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-29 11:08:08.253  2494  2494 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97111236, pluginId: Share, methodName: share
+12-29 11:08:08.253  2494  2494 V Capacitor: callback: 97111236, pluginId: Share, methodName: share, methodData: {"title":"Paty","text":"Ben baykuşum! Ya sen hangi dostsun? Testi Paty'de çöz: https:\/\/www.flixgamestudios.com\/indir\/paty\/","dialogTitle":"Paty","files":["file:\/\/\/data\/user\/0\/co
+12-29 11:08:08.804  2494  2494 D Capacitor: App paused
+12-29 11:08:30.419  2494  3019 I CapacitorCookies: Getting cookies at: 'https://firebaselogging.googleapis.com/v0cc/log/batch?format=json_proto3'

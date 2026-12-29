@@ -128,8 +128,7 @@ PASS rating window, 3rd day, unhappy pet too: 1 (want 1)
 PASS rating window, asked 10 days ago: 0 (want 0)
 PASS rating window, asked 3 times: 0 (want 0)
 PASS Flix asks once: ['Aklıma takıldı: sen bir dost olsaydın hangisi olurdun? 6 soruda bulalım mı?']
-FAIL and never again
+PASS and never again
 PASS invite: no console errors []
 
-132 checks, 1 failed
-and never again
+132 checks, 0 failed
